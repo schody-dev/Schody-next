@@ -47,6 +47,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
 
   const [unlocked, setUnlocked] = useState(false);
   const [pinPromptOpen, setPinPromptOpen] = useState(false);
+  const [pin, setPin] = useState("");
   const [pinInput, setPinInput] = useState("");
   const [pinError, setPinError] = useState<string | null>(null);
 
@@ -63,22 +64,32 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
 
   const visibleItems = items.filter((item) => item.category === activeCategory);
 
-  const handleUnlockSubmit = (e: React.FormEvent) => {
+  const handleUnlockSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPinError(null);
-    if (pinInput.trim() === "2137") {
+    try {
+      const res = await fetch("/api/menu/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: pinInput.trim() }),
+      });
+      if (!res.ok) {
+        setPinError("Nieprawidłowy PIN.");
+        return;
+      }
+      setPin(pinInput.trim());
       setUnlocked(true);
       setPinPromptOpen(false);
       setPinInput("");
       setStatusMsg("Odblokowano edycję menu.");
-    } else {
-      setPinError("Nieprawidłowy PIN.");
+    } catch {
+      setPinError("Błąd połączenia z serwerem.");
     }
   };
 
   const authHeaders = () => ({
     "Content-Type": "application/json",
-    "x-menu-pin": "2137",
+    "x-menu-pin": pin,
   });
 
   const startEdit = (item: MenuItem) => {
@@ -95,7 +106,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
       headers: authHeaders(),
       body: JSON.stringify({
         id,
-        pin: "2137",
+        pin,
         name: editName,
         price_pln: Number(editPrice),
         description: editDesc,
@@ -115,11 +126,13 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
     const res = await fetch("/api/menu", {
       method: "PATCH",
       headers: authHeaders(),
-      body: JSON.stringify({ id: item.id, pin: "2137", is_available: !item.is_available }),
+      body: JSON.stringify({ id: item.id, pin, is_available: !item.is_available }),
     });
     const data = await res.json();
     if (res.ok) {
       setItems((prev) => prev.map((it) => (it.id === item.id ? data.item : it)));
+    } else {
+      setStatusMsg(data.error ?? "Nie udało się zmienić dostępności.");
     }
   };
 
@@ -130,7 +143,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
       method: "POST",
       headers: authHeaders(),
       body: JSON.stringify({
-        pin: "2137",
+        pin,
         category: activeCategory,
         name: newName,
         description: newDesc,
@@ -153,11 +166,13 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
   const handleDelete = async (id: string) => {
     const res = await fetch(`/api/menu?id=${encodeURIComponent(id)}`, {
       method: "DELETE",
-      headers: { "x-menu-pin": "2137" },
+      headers: { "x-menu-pin": pin },
     });
     if (res.ok) {
       setItems((prev) => prev.filter((it) => it.id !== id));
       setStatusMsg("Usunięto pozycję z menu.");
+    } else {
+      setStatusMsg("Nie udało się usunąć pozycji.");
     }
   };
 
@@ -181,6 +196,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
             type="button"
             onClick={() => {
               setUnlocked(false);
+              setPin("");
               setEditingId(null);
             }}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#E88A3E] text-[#0D0B0A] hover:bg-[#f2964b] transition cursor-pointer"
