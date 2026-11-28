@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/db";
+import { pinMatches, UUID_RE } from "@/lib/pin";
 
 const ALLOWED_CATEGORIES = new Set(["kawa_ciasta", "koktajle_bar", "przekaski"]);
-const ADMIN_PIN = process.env.MENU_ADMIN_PIN ?? "2137";
 
 function isPinValid(req: NextRequest, bodyPin?: unknown): boolean {
   const headerPin = req.headers.get("x-menu-pin");
   const candidate = typeof bodyPin === "string" && bodyPin.length > 0 ? bodyPin : headerPin;
-  return candidate === ADMIN_PIN;
+  return pinMatches(candidate);
 }
 
 export async function GET() {
@@ -69,8 +69,8 @@ export async function PATCH(req: NextRequest) {
     }
 
     const id = String(body.id ?? "");
-    if (!id) {
-      return NextResponse.json({ error: "Brak ID pozycji." }, { status: 400 });
+    if (!UUID_RE.test(id)) {
+      return NextResponse.json({ error: "Brak lub nieprawidłowe ID pozycji." }, { status: 400 });
     }
 
     const { rows: existing } = await pool.query(`SELECT * FROM menu_items WHERE id = $1`, [id]);
@@ -86,7 +86,7 @@ export async function PATCH(req: NextRequest) {
     const isAvailable =
       body.is_available !== undefined ? Boolean(body.is_available) : Boolean(current.is_available);
 
-    if (name.length < 2 || !Number.isFinite(pricePln) || pricePln < 0) {
+    if (name.length < 2 || name.length > 120 || !Number.isFinite(pricePln) || pricePln < 0 || pricePln > 2000) {
       return NextResponse.json({ error: "Nieprawidłowe dane edycji." }, { status: 400 });
     }
 
@@ -113,8 +113,8 @@ export async function DELETE(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id") ?? "";
-    if (!id) {
-      return NextResponse.json({ error: "Brak parametru id." }, { status: 400 });
+    if (!UUID_RE.test(id)) {
+      return NextResponse.json({ error: "Brak lub nieprawidłowy parametr id." }, { status: 400 });
     }
 
     const result = await pool.query(`DELETE FROM menu_items WHERE id = $1`, [id]);

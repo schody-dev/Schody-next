@@ -19,7 +19,7 @@ export function ReservationForm() {
   const [reservationTime, setReservationTime] = useState("19:30");
   const [guestsCount, setGuestsCount] = useState(4);
   const [zone, setZone] = useState<SeatingZone>("sala_glowna");
-  const [eventContext, setEventContext] = useState("Wieczór kulturalny (impro / quiz / live)");
+  const [eventContext, setEventContext] = useState("Kawa & ciasto w ciągu dnia");
   const [notes, setNotes] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
@@ -218,7 +218,7 @@ export function ReservationForm() {
                 onChange={(e) => setEventContext(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
               >
-                <option>Kawa & ciasto w ciągu dnia</option>
+                <option>Kawa &amp; ciasto w ciągu dnia</option>
                 <option>Poniedziałkowa improwizacja</option>
                 <option>Wtorkowy pub quiz</option>
                 <option>Muzyka na żywo (wg kalendarza)</option>

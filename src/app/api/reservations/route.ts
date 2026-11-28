@@ -29,14 +29,22 @@ export async function POST(req: NextRequest) {
     if (guestName.length < 2 || guestName.length > 120) {
       return NextResponse.json({ error: "Podaj imię i nazwisko (min. 2 znaki)." }, { status: 400 });
     }
-    if (!emailRegex.test(guestEmail)) {
+    if (guestEmail.length > 160 || !emailRegex.test(guestEmail)) {
       return NextResponse.json({ error: "Podaj poprawny adres e-mail." }, { status: 400 });
     }
-    if (guestPhone.replace(/\D/g, "").length < 7) {
+    if (guestPhone.length > 40 || guestPhone.replace(/\D/g, "").length < 7) {
       return NextResponse.json({ error: "Podaj poprawny numer telefonu." }, { status: 400 });
     }
     if (!dateRegex.test(reservationDate) || !timeRegex.test(reservationTime)) {
       return NextResponse.json({ error: "Wybierz poprawną datę i godzinę." }, { status: 400 });
+    }
+    const parsed = new Date(`${reservationDate}T${reservationTime}:00Z`);
+    if (
+      Number.isNaN(parsed.getTime()) ||
+      parsed.toISOString().slice(0, 10) !== reservationDate ||
+      reservationDate < new Date().toISOString().slice(0, 10)
+    ) {
+      return NextResponse.json({ error: "Wybierz poprawną, przyszłą datę i godzinę." }, { status: 400 });
     }
     if (!Number.isInteger(guestsCount) || guestsCount < 1 || guestsCount > 30) {
       return NextResponse.json({ error: "Liczba osób musi mieścić się w przedziale 1–30." }, { status: 400 });
