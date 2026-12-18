@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Jost } from "next/font/google";
 import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "900"],
+  style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const jost = Jost({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-jost",
   display: "swap",
 });
 
@@ -23,15 +24,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0D0B0A",
+  themeColor: "#14231B",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" className={`${fraunces.variable} ${plusJakarta.variable} scroll-smooth`}>
-      <body className="bg-[#0D0B0A] text-[#F5EFE6] font-[family-name:var(--font-jakarta)] antialiased">
+    <html lang="pl" className={`${fraunces.variable} ${jost.variable} scroll-smooth`}>
+      <body className="grain text-[#F3E9D2] font-[family-name:var(--font-jost)] antialiased">
         {children}
       </body>
     </html>

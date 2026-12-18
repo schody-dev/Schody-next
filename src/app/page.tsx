@@ -46,7 +46,7 @@ export default async function HomePage() {
     <div className="min-h-screen flex flex-col">
       <a
         href="#tresc"
-        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-xl focus:bg-[#E88A3E] focus:px-4 focus:py-2 focus:font-bold focus:text-[#0D0B0A]"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:bg-[#C9A227] focus:px-4 focus:py-2 focus:font-bold focus:text-[#171008]"
       >
         Przejdź do treści
       </a>
@@ -55,8 +55,8 @@ export default async function HomePage() {
         <HeroAndEvents />
         {showNewYearsEve && (
           <section aria-label="Sylwester w Schodach" className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-            <div className="rounded-3xl border border-[#E88A3E]/50 bg-[#231B16] px-6 py-5 sm:px-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm sm:text-base text-[#E5DDD3]">
+            <div className="poster flex flex-col gap-3 border border-[#C9A227]/60 bg-[#4A1622] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+              <p className="text-sm sm:text-base text-[#EFE3C8]">
                 <strong className="font-[family-name:var(--font-fraunces)] text-lg text-white">
                   Sylwester w Schodach
                 </strong>{" "}
@@ -65,7 +65,7 @@ export default async function HomePage() {
               </p>
               <a
                 href={VENUE_PHONE_HREF}
-                className="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#E88A3E] text-[#0D0B0A] text-sm font-bold hover:bg-[#f2964b] transition"
+                className="inline-flex shrink-0 items-center justify-center border border-[#C9A227] bg-[#C9A227] px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#171008] transition-colors hover:bg-[#DDB84E]"
               >
                 Rezerwacje: {VENUE_PHONE_DISPLAY}
               </a>
@@ -76,7 +76,7 @@ export default async function HomePage() {
         <ReservationForm />
         <LocationMap />
       </main>
-      <footer className="border-t border-white/10 py-8 px-4 text-center text-xs text-[#9E9286] space-y-2">
+      <footer className="rule-double space-y-2 bg-[#101D15] px-4 py-10 text-center text-sm text-[#BFAF8E]">
         <p>
           Schody • Plac Solny 13, Wrocław •{" "}
           <a href={VENUE_PHONE_HREF} className="underline underline-offset-2 hover:text-white transition">
