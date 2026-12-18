@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mic2, HelpCircle, Music, Disc3, Sparkles, ArrowRight } from "lucide-react";
+import { Mic2, HelpCircle, Music, Disc3, ArrowRight } from "lucide-react";
+import { HERO_IMAGE_SRC } from "@/lib/hero-image";
 import type { SeatingZone } from "@/types/club";
 
 interface VenueEvent {
@@ -116,56 +117,67 @@ export function HeroAndEvents() {
 
   return (
     <>
-      <section className="relative pt-14 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="rounded-3xl bg-gradient-to-br from-[#1C1512] via-[#14100E] to-[#0E1322] border border-white/12 p-7 sm:p-12 shadow-2xl overflow-hidden relative">
-          {/* Sygnatura miejsca: stopnie wznoszące się ku parkietowi. */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-end gap-1.5 pr-6 sm:pr-10 opacity-70">
-            {[10, 22, 36, 54, 76, 104].map((height, i) => (
-              <div
-                key={height}
-                style={{ height }}
-                className={`w-8 sm:w-12 rounded-t-md ${i === 5 ? "bg-[#3B82F6]/35" : "bg-[#E88A3E]/25"}`}
-              />
-            ))}
-          </div>
-          <div className="max-w-3xl space-y-6 relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/8 border border-white/12 text-xs text-[#E88A3E] font-medium">
-              <Sparkles aria-hidden="true" className="w-3.5 h-3.5" />
-              Klubokawiarnia • Plac Solny 13
-            </div>
-
-            <h1 className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-6xl font-semibold leading-[1.08] text-white text-balance">
-              Kawa, schody i wieczory z charakterem.
-            </h1>
-
-            <p className="text-base sm:text-lg text-[#D5C9BC] leading-relaxed">
-              Od porannej kawy, przez wieczorną kulturę w tygodniu, po weekendowy parkiet w rytmie{" "}
-              <strong className="text-[#93C5FD]">House</strong>. Wejdź po schodach i zostań na dłużej.
+      <section className="relative overflow-hidden">
+        {/* Ciepłe światło lampy nad sceną. */}
+        <div aria-hidden="true" className="lamp-glow pointer-events-none absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-[#D9A441]/20 blur-3xl" />
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pt-20">
+          <div className="relative z-10 lg:col-span-7 lg:-mr-16">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#DDB84E]">
+              Klubokawiarnia · Plac Solny 13
             </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
+            <h1 className="mt-5 font-[family-name:var(--font-fraunces)] text-5xl font-black leading-[0.98] text-[#F3E9D2] text-balance sm:text-7xl">
+              Kawa, schody
+              <span className="block font-medium italic text-[#DDB84E]">i wieczory z charakterem.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#E4D6B8] sm:text-lg">
+              Stare fotele, mosiężne lampy i drewno, które pamięta niejedną rozmowę.
+              Od porannej kawy, przez wieczorną kulturę w tygodniu, po weekendowy
+              parkiet w rytmie <strong className="text-[#E8B4B8]">House</strong>.
+              Wejdź po schodach i zostań na dłużej.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#rezerwacja"
-                className="px-6 py-3 rounded-xl bg-[#E88A3E] text-[#0D0B0A] font-bold text-sm hover:bg-[#f2964b] transition"
+                className="rounded-none border border-[#C9A227] bg-[#C9A227] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[#171008] transition-colors hover:bg-[#DDB84E]"
               >
                 Zarezerwuj stolik
               </a>
               <a
                 href="#menu"
-                className="px-6 py-3 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/15 transition"
+                className="rounded-none border border-[#C9A227]/60 px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#F3E9D2] transition-colors hover:bg-[#C9A227]/10"
               >
                 Zobacz menu
               </a>
             </div>
+            <p className="rule-double mt-10 max-w-md pt-4 text-sm text-[#BFAF8E]">
+              Impro w poniedziałki, pub quiz we wtorki, muzyka na żywo według
+              kalendarza, a w piątki i soboty House do czwartej rano.
+            </p>
           </div>
+          <figure className="relative lg:col-span-5">
+            <div className="brass-frame overflow-hidden rounded-t-[999px]">
+              {/* eslint-disable-next-line @next/next/no-img-element -- ilustracja osadzona jako data URI */}
+              <img
+                src={HERO_IMAGE_SRC}
+                alt="Ilustracja wnętrza klubokawiarni: drewniane schody, zielone aksamitne fotele, lampy i winyle"
+                width={800}
+                height={1000}
+                fetchPriority="high"
+                className="aspect-[4/5] w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-4 text-center font-[family-name:var(--font-fraunces)] text-sm italic text-[#BFAF8E]">
+              Antresola, loża i parkiet — wybierz swój kąt.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="wydarzenia" className="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl text-white text-balance">
+        <h2 className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl font-semibold text-[#F3E9D2] text-balance">
           Tydzień kulturalny i weekendowy House
         </h2>
-        <p className="mt-2 text-sm text-[#A89C90]">
+        <p className="mt-2 text-sm text-[#BFAF8E]">
           Wybierz wydarzenie — datę i strefę ustawimy w formularzu rezerwacji.
         </p>
 
@@ -177,23 +189,23 @@ export function HeroAndEvents() {
             const stepOffset = ["lg:mt-14", "lg:mt-9", "lg:mt-5", "lg:mt-0"][index];
             const palette =
               event.accent === "house"
-                ? "bg-gradient-to-br from-[#131C33] to-[#171210] border-[#3B82F6]/35"
+                ? "bg-[#2E1A20] border-[#8E3B46]/50"
                 : event.accent === "live"
-                  ? "bg-[#1E1813] border-white/14"
-                  : "bg-[#171210] border-white/10";
+                  ? "bg-[#24382A] border-white/14"
+                  : "bg-[#1C2B20] border-white/10";
             return (
               <a
                 key={event.id}
                 href="#rezerwacja"
                 onClick={() => pickEvent(event, occurrence)}
                 aria-label={`Zarezerwuj: ${event.title}${occurrence ? `, najbliżej ${formatDayMonth(occurrence.iso)}` : ""}`}
-                className={`group block p-6 rounded-2xl border transition hover:border-[#E88A3E]/60 ${palette} ${stepOffset} ${
-                  isNearest ? "ring-1 ring-[#E88A3E]/70" : ""
+                className={`poster group block rounded-t-[7rem] border p-6 pt-10 text-center hover:border-[#C9A227]/70 ${palette} ${stepOffset} ${
+                  isNearest ? "ring-1 ring-[#C9A227]/70" : ""
                 }`}
               >
                 <div
-                  className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${
-                    event.accent === "house" ? "text-[#60A5FA]" : "text-[#E88A3E]"
+                  className={`flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] ${
+                    event.accent === "house" ? "text-[#E0A3A8]" : "text-[#C9A227]"
                   }`}
                 >
                   <Icon aria-hidden="true" className="w-4 h-4" /> {event.dayLabel}
@@ -201,7 +213,7 @@ export function HeroAndEvents() {
                 <h3 className="mt-2 font-[family-name:var(--font-fraunces)] text-xl text-white">
                   {event.title}
                 </h3>
-                <p className={`mt-2 text-sm ${event.accent === "house" ? "text-[#C7D2FE]" : "text-[#B8ACA0]"}`}>
+                <p className={`mt-2 text-sm ${event.accent === "house" ? "text-[#EFD3CE]" : "text-[#CBBFA3]"}`}>
                   {event.description}
                 </p>
                 {occurrence && (
@@ -211,7 +223,7 @@ export function HeroAndEvents() {
                       : `${isNearest ? "Najbliższe" : "Najbliżej"} · ${formatDayMonth(occurrence.iso)}`}
                   </p>
                 )}
-                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E88A3E]">
+                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#DDB84E]">
                   Zarezerwuj na to wydarzenie
                   <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -220,7 +232,7 @@ export function HeroAndEvents() {
           })}
         </div>
 
-        <p className="mt-2 text-sm text-[#A89C90]">Na quiz i impro stoliki znikają najszybciej.</p>
+        <p className="mt-2 text-sm text-[#BFAF8E]">Na quiz i impro stoliki znikają najszybciej.</p>
       </section>
     </>
   );
