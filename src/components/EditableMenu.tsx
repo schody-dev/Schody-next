@@ -12,7 +12,6 @@ import {
   Trash2,
   Check,
   X,
-  Sparkles,
 } from "lucide-react";
 import type { MenuCategory, MenuItem } from "@/types/club";
 
@@ -199,13 +198,10 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
   };
 
   return (
-    <section id="menu" className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section id="menu" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
-          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E88A3E] font-semibold">
-            <Sparkles aria-hidden="true" className="w-3.5 h-3.5" /> Karta lokalu
-          </span>
-          <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl text-white text-balance">
+          <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl text-white text-balance">
             Menu Schodów
           </h2>
           <p className="mt-2 text-[#C9BEB2] max-w-xl">
@@ -261,7 +257,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
         </form>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+      <div className="flex flex-wrap gap-2 mb-10">
         {(Object.keys(CATEGORY_META) as MenuCategory[]).map((cat) => {
           const Meta = CATEGORY_META[cat];
           const Icon = Meta.icon;
@@ -277,17 +273,16 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                 window.history.replaceState(null, "", url);
               }}
               aria-pressed={active}
-              className={`text-left p-4 rounded-2xl border transition cursor-pointer ${
+              className={`px-4 py-2 rounded-full border transition cursor-pointer ${
                 active
                   ? "bg-[#231B16] border-[#E88A3E]"
                   : "bg-[#14100E] border-white/10 hover:border-white/25"
               }`}
             >
-              <div className="flex items-center gap-2.5 text-white font-semibold">
+              <span className="flex items-center gap-2 text-sm text-white font-semibold">
                 <Icon aria-hidden="true" className={`w-4 h-4 ${active ? "text-[#E88A3E]" : "text-[#A89C90]"}`} />
-                <span>{Meta.label}</span>
-              </div>
-              <p className="mt-1 text-xs text-[#A89C90]">{Meta.subtitle}</p>
+                {Meta.label}
+              </span>
             </button>
           );
         })}
@@ -299,7 +294,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
         </div>
       )}
 
-      <div className="rounded-3xl bg-[#F6F1EA] text-[#171210] p-6 sm:p-8 shadow-2xl border border-white/10">
+      <div className="rounded-3xl bg-[#F6F1EA] text-[#171210] p-7 sm:p-12 shadow-2xl border border-white/10">
         <div className="divide-y divide-[#171210]/12">
           {visibleItems.length === 0 && (
             <p className="py-8 text-center text-sm text-[#171210]/70">
