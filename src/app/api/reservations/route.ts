@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
     if (guestName.length < 2 || guestName.length > 120) {
       return NextResponse.json({ error: "Podaj imię i nazwisko (min. 2 znaki)." }, { status: 400 });
     }
-    if (guestEmail.length > 160 || !emailRegex.test(guestEmail)) {
+    if (guestEmail.length > 160 || (guestEmail.length > 0 && !emailRegex.test(guestEmail))) {
       return NextResponse.json({ error: "Podaj poprawny adres e-mail." }, { status: 400 });
     }
     if (guestPhone.length > 40 || guestPhone.replace(/\D/g, "").length < 7) {
