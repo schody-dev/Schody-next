@@ -68,7 +68,7 @@ export function LocationMap() {
           </a>
           <a
             href="/rezerwacja"
-            className="btn btn-primary mt-3"
+            className="btn btn-primary btn-squircle mt-3"
           >
             Zarezerwuj stolik
           </a>

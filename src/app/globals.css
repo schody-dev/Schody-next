@@ -126,6 +126,12 @@
   .btn-ghost { color: var(--paper); background: transparent; }
   .btn-ghost:hover { background: rgb(201 162 39 / 0.12); }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  /* Wyjątek kształtu: przyciski rezerwacji są squircle (superelipsa).
+     Fallback: duży border-radius; gdzie wspierane, prawdziwy corner-shape. */
+  .btn-squircle { border-radius: 1.5rem; }
+  @supports (corner-shape: squircle) {
+    .btn-squircle { border-radius: 2.25rem; corner-shape: squircle; }
+  }
 
   .field {
     width: 100%;

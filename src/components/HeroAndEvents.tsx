@@ -46,7 +46,7 @@ export function Hero({ photoSrc }: { photoSrc: string }) {
             Wejdź po schodach i zostań na dłużej.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/rezerwacja" className="btn btn-primary">Zarezerwuj stolik</Link>
+            <Link href="/rezerwacja" className="btn btn-primary btn-squircle">Zarezerwuj stolik</Link>
             <Link href="/menu" className="btn btn-ghost">Zobacz menu</Link>
           </div>
           <p className="rule-double mt-10 max-w-md pt-4 text-sm text-[#BFAF8E]">
@@ -121,7 +121,7 @@ function EventCard({
             : `${isNearest ? "Najbliższe" : "Najbliżej"} · ${formatDayMonth(occurrence.iso)}`}
         </p>
       )}
-      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#DDB84E]">
+      <span className="btn-squircle mt-4 inline-flex min-h-11 items-center gap-1.5 border border-[#C9A227]/70 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#DDB84E] transition-colors group-hover:bg-[#C9A227]/15">
         Zarezerwuj na to wydarzenie
         <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
       </span>
@@ -181,7 +181,7 @@ export function TonightCard() {
         <p className="mt-1 max-w-xl text-sm text-[#D8C9A8]">{event.description}</p>
       </div>
       <div className="flex shrink-0 flex-wrap gap-3">
-        <Link href={reservationHref(event, occurrence)} className="btn btn-primary">Zarezerwuj na dziś</Link>
+        <Link href={reservationHref(event, occurrence)} className="btn btn-primary btn-squircle">Zarezerwuj na dziś</Link>
         <Link href="/wydarzenia" className="btn btn-ghost">Cały tydzień</Link>
       </div>
     </div>

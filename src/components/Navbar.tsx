@@ -46,7 +46,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Link href="/rezerwacja" className="btn btn-primary !px-5 !py-2.5" aria-current={isCurrent("/rezerwacja") ? "page" : undefined}>
+        <Link href="/rezerwacja" className="btn btn-primary btn-squircle !px-5 !py-3" aria-current={isCurrent("/rezerwacja") ? "page" : undefined}>
           <Armchair aria-hidden="true" className="h-4 w-4" />
           <span>Zarezerwuj</span>
         </Link>

@@ -306,7 +306,7 @@ export function ReservationForm({
           <button
             type="submit"
             disabled={submitting || isNewYearsEve}
-            className="btn btn-primary w-full cursor-pointer sm:w-auto"
+            className="btn btn-primary btn-squircle w-full cursor-pointer sm:w-auto"
           >
             {submitting ? (<><Loader2 aria-hidden="true" className="mr-2 inline h-4 w-4 animate-spin" />Zapisywanie…</>) : "Potwierdź rezerwację"}
           </button>
