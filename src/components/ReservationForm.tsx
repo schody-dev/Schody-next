@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { Calendar, Clock, Users, CheckCircle2, AlertCircle, Armchair, Loader2 } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Calendar, Clock, Users, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import type { SeatingZone } from "@/types/club";
 import { NEW_YEARS_EVE_DATE, NEW_YEARS_EVE_MESSAGE, VENUE_PHONE_HREF } from "@/lib/venue";
 
@@ -28,6 +28,19 @@ export function ReservationForm() {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const errorRef = useRef<HTMLDivElement>(null);
+
+  // Wybór wydarzenia z sekcji wydarzeń ustawia datę, klimat i strefę.
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const detail = (e as CustomEvent<{ date: string; eventContext: string; zone: SeatingZone }>).detail;
+      if (detail.date) setReservationDate(detail.date);
+      setEventContext(detail.eventContext);
+      setZone(detail.zone);
+      setErrorMsg(null);
+    };
+    window.addEventListener("schody:wybierz-wydarzenie", onPick);
+    return () => window.removeEventListener("schody:wybierz-wydarzenie", onPick);
+  }, []);
 
   const isNewYearsEve = reservationDate === NEW_YEARS_EVE_DATE;
 
@@ -83,14 +96,11 @@ export function ReservationForm() {
     <section id="rezerwacja" className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <div className="rounded-3xl bg-[#161210] border border-white/12 p-6 sm:p-10 shadow-2xl">
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#3B82F6] font-semibold">
-            <Armchair aria-hidden="true" className="w-3.5 h-3.5" /> Rezerwacja stolika
-          </span>
-          <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl text-white text-balance">
+          <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl text-white text-balance">
             Zarezerwuj miejsce na Schodach
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#C9BEB2]">
-            Poniedziałkowa improwizacja, wtorkowy pub quiz, koncert według kalendarza lub weekendowy House.
+            Najpierw termin i strefa, dane kontaktowe na końcu.
           </p>
         </div>
 
@@ -122,60 +132,6 @@ export function ReservationForm() {
               />
             </label>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label htmlFor="guest-name" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
-                Imię i nazwisko *
-              </label>
-              <input
-                type="text"
-                id="guest-name"
-                name="guest-name"
-                autoComplete="name"
-                required
-                value={guestName}
-                onChange={(e) => setGuestName(e.target.value)}
-                placeholder="Jan Kowalski"
-                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="guest-email" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
-                E-mail (opcjonalnie)
-              </label>
-              <input
-                type="email"
-                id="guest-email"
-                name="guest-email"
-                autoComplete="email"
-                spellCheck={false}
-                value={guestEmail}
-                onChange={(e) => setGuestEmail(e.target.value)}
-                placeholder="jan@domena.pl"
-                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="guest-phone" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
-                Telefon *
-              </label>
-              <input
-                type="tel"
-                id="guest-phone"
-                name="guest-phone"
-                autoComplete="tel"
-                inputMode="tel"
-                required
-                value={guestPhone}
-                onChange={(e) => setGuestPhone(e.target.value)}
-                placeholder="+48 600 000 000"
-                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
-              />
-            </div>
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label htmlFor="reservation-date" className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
@@ -300,6 +256,63 @@ export function ReservationForm() {
                 className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
               />
             </div>
+          </div>
+
+          <div>
+            <span className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">Dane kontaktowe</span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label htmlFor="guest-name" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+                Imię i nazwisko *
+              </label>
+              <input
+                type="text"
+                id="guest-name"
+                name="guest-name"
+                autoComplete="name"
+                required
+                value={guestName}
+                onChange={(e) => setGuestName(e.target.value)}
+                placeholder="Jan Kowalski"
+                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="guest-email" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+                E-mail (opcjonalnie)
+              </label>
+              <input
+                type="email"
+                id="guest-email"
+                name="guest-email"
+                autoComplete="email"
+                spellCheck={false}
+                value={guestEmail}
+                onChange={(e) => setGuestEmail(e.target.value)}
+                placeholder="jan@domena.pl"
+                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="guest-phone" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+                Telefon *
+              </label>
+              <input
+                type="tel"
+                id="guest-phone"
+                name="guest-phone"
+                autoComplete="tel"
+                inputMode="tel"
+                required
+                value={guestPhone}
+                onChange={(e) => setGuestPhone(e.target.value)}
+                placeholder="+48 600 000 000"
+                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
+              />
+            </div>
+          </div>
           </div>
 
           <button

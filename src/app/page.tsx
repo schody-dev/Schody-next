@@ -84,7 +84,6 @@ export default async function HomePage() {
           </a>
         </p>
         <p>{OPENING_HOURS_SHORT}</p>
-        <p>Poniedziałek: Impro • Wtorek: Pub Quiz • Live wg kalendarza • Weekend: House DJs</p>
       </footer>
     </div>
   );

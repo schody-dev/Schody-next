@@ -1,4 +1,4 @@
-import { MapPin, Navigation, Mic2, HelpCircle, Music, Disc3, Phone, Clock } from "lucide-react";
+import { MapPin, Navigation, Phone, Clock } from "lucide-react";
 import { OPENING_HOURS, VENUE_PHONE_DISPLAY, VENUE_PHONE_HREF } from "@/lib/venue";
 
 export function LocationMap() {
@@ -13,10 +13,7 @@ export function LocationMap() {
         <div className="lg:col-span-5 rounded-3xl bg-[#161210] border border-white/12 p-7 flex flex-col justify-between">
           <div className="space-y-5">
             <div>
-              <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E88A3E] font-semibold">
-                <MapPin aria-hidden="true" className="w-3.5 h-3.5" /> Jak trafić
-              </span>
-              <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl text-white text-balance">
+              <h2 className="font-[family-name:var(--font-fraunces)] text-3xl text-white text-balance">
                 Schody — Plac Solny 13
               </h2>
             </div>
@@ -57,37 +54,6 @@ export function LocationMap() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <Mic2 aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
-                <div>
-                  <span className="font-semibold text-white">Poniedziałek:</span>{" "}
-                  <span className="text-[#B8ACA0]">Improwizacja</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <HelpCircle aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
-                <div>
-                  <span className="font-semibold text-white">Wtorek:</span>{" "}
-                  <span className="text-[#B8ACA0]">Pub quiz</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Music aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
-                <div>
-                  <span className="font-semibold text-white">Muzyka na żywo:</span>{" "}
-                  <span className="text-[#B8ACA0]">Według kalendarza</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Disc3 aria-hidden="true" className="w-4 h-4 text-[#3B82F6] shrink-0 mt-1" />
-                <div>
-                  <span className="font-semibold text-white">Weekendy:</span>{" "}
-                  <span className="text-[#93C5FD]">House DJs</span>
-                </div>
-              </div>
             </div>
           </div>
 
