@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { Calendar, Clock, Users, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import type { SeatingZone } from "@/types/club";
 import { NEW_YEARS_EVE_DATE, NEW_YEARS_EVE_MESSAGE, VENUE_PHONE_HREF } from "@/lib/venue";
@@ -12,15 +12,23 @@ const ZONES: { id: SeatingZone; label: string; hint: string }[] = [
   { id: "parkiet_house", label: "Weekend / House DJ", hint: "Blisko energii parkietu i baru" },
 ];
 
-export function ReservationForm() {
+export function ReservationForm({
+  initialDate = "",
+  initialEventContext,
+  initialZone,
+}: {
+  initialDate?: string;
+  initialEventContext?: string;
+  initialZone?: SeatingZone;
+}) {
   const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
-  const [reservationDate, setReservationDate] = useState("");
+  const [reservationDate, setReservationDate] = useState(initialDate);
   const [reservationTime, setReservationTime] = useState("19:30");
   const [guestsCount, setGuestsCount] = useState(4);
-  const [zone, setZone] = useState<SeatingZone>("sala_glowna");
-  const [eventContext, setEventContext] = useState("Kawa & ciasto w ciągu dnia");
+  const [zone, setZone] = useState<SeatingZone>(initialZone ?? "sala_glowna");
+  const [eventContext, setEventContext] = useState(initialEventContext ?? "Kawa & ciasto w ciągu dnia");
   const [notes, setNotes] = useState("");
   const [companyWebsite, setCompanyWebsite] = useState("");
 
@@ -29,18 +37,6 @@ export function ReservationForm() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const errorRef = useRef<HTMLDivElement>(null);
 
-  // Wybór wydarzenia z sekcji wydarzeń ustawia datę, klimat i strefę.
-  useEffect(() => {
-    const onPick = (e: Event) => {
-      const detail = (e as CustomEvent<{ date: string; eventContext: string; zone: SeatingZone }>).detail;
-      if (detail.date) setReservationDate(detail.date);
-      setEventContext(detail.eventContext);
-      setZone(detail.zone);
-      setErrorMsg(null);
-    };
-    window.addEventListener("schody:wybierz-wydarzenie", onPick);
-    return () => window.removeEventListener("schody:wybierz-wydarzenie", onPick);
-  }, []);
 
   const isNewYearsEve = reservationDate === NEW_YEARS_EVE_DATE;
 
@@ -93,26 +89,18 @@ export function ReservationForm() {
   };
 
   return (
-    <section id="rezerwacja" className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-      <div className="poster border border-[#C9A227]/45 bg-[#241811] p-6 sm:p-10">
-        <div className="mb-8">
-          <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl text-white text-balance">
-            Zarezerwuj miejsce na Schodach
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#D8C9A8]">
-            Najpierw termin i strefa, dane kontaktowe na końcu.
-          </p>
-        </div>
+    <section aria-label="Formularz rezerwacji" className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="frame frame--lg frame--walnut p-6 pt-14 sm:p-10 sm:pt-16" data-reveal>
 
         {successMsg && (
-          <div role="status" aria-live="polite" className="mb-6 p-4 rounded-none bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 flex items-start gap-3 text-sm">
+          <div role="status" aria-live="polite" className="frame frame--sm mb-6 flex items-start gap-3 bg-[#123524] p-4 pt-8 text-sm text-emerald-100">
             <CheckCircle2 aria-hidden="true" className="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {errorMsg && (
-          <div ref={errorRef} tabIndex={-1} role="alert" className="mb-6 p-4 rounded-none bg-red-950/70 border border-red-500/40 text-red-200 flex items-start gap-3 text-sm">
+          <div ref={errorRef} tabIndex={-1} role="alert" className="frame frame--sm frame--bordeaux mb-6 flex items-start gap-3 p-4 pt-8 text-sm text-red-100">
             <AlertCircle aria-hidden="true" className="w-5 h-5 shrink-0 mt-0.5 text-red-400" />
             <span>{errorMsg}</span>
           </div>
@@ -144,7 +132,7 @@ export function ReservationForm() {
                 required
                 value={reservationDate}
                 onChange={(e) => setReservationDate(e.target.value)}
-                className="w-full px-4 py-3 rounded-none bg-[#171008] border border-white/15 text-white"
+                className="field"
               />
             </div>
 
@@ -159,7 +147,7 @@ export function ReservationForm() {
                 required
                 value={reservationTime}
                 onChange={(e) => setReservationTime(e.target.value)}
-                className="w-full px-4 py-3 rounded-none bg-[#171008] border border-white/15 text-white"
+                className="field"
               />
             </div>
 
@@ -177,13 +165,13 @@ export function ReservationForm() {
                 max={30}
                 value={guestsCount}
                 onChange={(e) => setGuestsCount(Number(e.target.value))}
-                className="w-full px-4 py-3 rounded-none bg-[#171008] border border-white/15 text-white"
+                className="field"
               />
             </div>
           </div>
 
           {isNewYearsEve && (
-            <div role="status" aria-live="polite" className="p-4 rounded-none bg-[#2A1E14] border border-[#C9A227]/60 text-[#EFE3C8] flex items-start gap-3 text-sm">
+            <div role="status" aria-live="polite" className="frame frame--sm frame--bordeaux flex items-start gap-3 p-4 pt-8 text-sm text-[#EFE3C8]">
               <AlertCircle aria-hidden="true" className="w-5 h-5 shrink-0 mt-0.5 text-[#C9A227]" />
               <span>
                 {NEW_YEARS_EVE_MESSAGE}{" "}
@@ -208,10 +196,10 @@ export function ReservationForm() {
                     type="button"
                     onClick={() => setZone(z.id)}
                     aria-pressed={selected}
-                    className={`rounded-t-[3.5rem] border p-4 pt-6 text-center transition-colors cursor-pointer ${
+                    className={`frame frame--sm frame-hover p-4 pt-9 text-center cursor-pointer ${
                       selected
-                        ? "bg-[#2A1E14] border-[#C9A227]"
-                        : "bg-[#171008] border-white/10 hover:border-white/25"
+                        ? "frame--walnut outline outline-1 outline-offset-3 outline-[#C9A227]/80"
+                        : "bg-[#171008]"
                     }`}
                   >
                     <div className="text-sm font-semibold text-white">{z.label}</div>
@@ -232,7 +220,7 @@ export function ReservationForm() {
                 name="event-context"
                 value={eventContext}
                 onChange={(e) => setEventContext(e.target.value)}
-                className="w-full px-4 py-3 rounded-none bg-[#171008] border border-white/15 text-white"
+                className="field"
               >
                 <option>Kawa &amp; ciasto w ciągu dnia</option>
                 <option>Poniedziałkowa improwizacja</option>
@@ -253,7 +241,7 @@ export function ReservationForm() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Np. nazwa drużyny na quiz…"
-                className="w-full px-4 py-3 rounded-none bg-[#171008] border border-white/15 text-white"
+                className="field"
               />
             </div>
           </div>
@@ -274,7 +262,7 @@ export function ReservationForm() {
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
                 placeholder="Jan Kowalski"
-                className="w-full px-4 py-3 rounded-none bg-[#171008] border border-white/15 text-white"
+                className="field"
               />
             </div>
 
@@ -291,7 +279,7 @@ export function ReservationForm() {
                 value={guestEmail}
                 onChange={(e) => setGuestEmail(e.target.value)}
                 placeholder="jan@domena.pl"
-                className="w-full px-4 py-3 rounded-none bg-[#171008] border border-white/15 text-white"
+                className="field"
               />
             </div>
 
@@ -309,7 +297,7 @@ export function ReservationForm() {
                 value={guestPhone}
                 onChange={(e) => setGuestPhone(e.target.value)}
                 placeholder="+48 600 000 000"
-                className="w-full px-4 py-3 rounded-none bg-[#171008] border border-white/15 text-white"
+                className="field"
               />
             </div>
           </div>
@@ -318,7 +306,7 @@ export function ReservationForm() {
           <button
             type="submit"
             disabled={submitting || isNewYearsEve}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-none bg-[#C9A227] text-[#171008] font-bold text-sm hover:bg-[#DDB84E] disabled:opacity-60 transition cursor-pointer"
+            className="btn btn-primary w-full cursor-pointer sm:w-auto"
           >
             {submitting ? (<><Loader2 aria-hidden="true" className="mr-2 inline h-4 w-4 animate-spin" />Zapisywanie…</>) : "Potwierdź rezerwację"}
           </button>

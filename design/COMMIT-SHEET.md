@@ -25,3 +25,10 @@
 7. **House tells broken:** (1) prawie-czarne tło → nasycona zieleń z wzorem tapety;
    (2) bursztynowy akcent → mosiądz + bordo, dwa akcenty o różnych rolach;
    (3) glow jako głębia → rama, cień przesunięty i faktura ziarna zamiast poświaty.
+
+## Aktualizacja 2026-12-19 — podstrony i kino
+Peak/moment of care: każda podstrona otwiera się jak scena filmu — letterbox
+taśmy, wielki Fraunces, zdjęcie w łukowej ramie; przejścia View Transitions.
+System ram ujednolicony do jednego łuku mosiężnego (DESIGN.md). Zdjęcia
+klimatyczne z Pexels zamiast ilustracji (ASSETS.md). Motion: reveal,
+paralaksa hero, oddychanie lampy — 3 rodziny, reduced-motion je wyłącza.

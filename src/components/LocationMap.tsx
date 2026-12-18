@@ -8,9 +8,9 @@ export function LocationMap() {
   const externalMapsUrl = `https://www.google.com/maps/search/?api=1&query=${addressQuery}`;
 
   return (
-    <section id="kontakt" className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section aria-label="Kontakt i mapa" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <div className="poster flex flex-col justify-between border border-[#C9A227]/40 bg-[#1C2B20] p-7 lg:col-span-5">
+        <div className="frame frame--velvet flex flex-col justify-between p-7 pt-12 lg:col-span-5" data-reveal>
           <div className="space-y-5">
             <div>
               <h2 className="font-[family-name:var(--font-fraunces)] text-3xl text-white text-balance">
@@ -61,20 +61,20 @@ export function LocationMap() {
             href={externalMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center justify-center gap-2 border border-[#C9A227]/50 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-[#F3E9D2] transition-colors hover:bg-[#C9A227]/10"
+            className="btn btn-ghost mt-8"
           >
             <Navigation aria-hidden="true" className="w-4 h-4 text-[#C9A227]" />
             Otwórz w Mapach Google
           </a>
           <a
-            href="#rezerwacja"
-            className="mt-3 inline-flex items-center justify-center gap-2 border border-[#C9A227] bg-[#C9A227] px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#171008] transition-colors hover:bg-[#DDB84E] sm:ml-3 sm:mt-8"
+            href="/rezerwacja"
+            className="btn btn-primary mt-3"
           >
             Zarezerwuj stolik
           </a>
         </div>
 
-        <div className="brass-frame min-h-[360px] overflow-hidden bg-[#1A2A20] lg:col-span-7">
+        <div className="frame min-h-[360px] overflow-hidden bg-[#1A2A20] lg:col-span-7" data-reveal>
           <iframe
             title="Mapa Google — Schody, Plac Solny 13"
             src={embedSrc}

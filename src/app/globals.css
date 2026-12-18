@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/*
+  System ram Schodów (jeden kształt na całej stronie):
+  łukowa rama mosiężna — eliptyczny łuk u góry, łagodne narożniki u dołu,
+  podwójna listwa (border + inset shadow). Warianty różnią się tylko tonem
+  (velvet / walnut / paper / bordeaux) i skalą łuku (--frame-arch).
+  Przyciski i pola formularza są świadomie prostokątne — język starego druku.
+*/
+
 @layer base {
   :root {
     color-scheme: dark;
@@ -10,7 +18,8 @@
     --brass-soft: #ddb84e;
     --paper: #f3e9d2;
     --ink: #171008;
-    --bordeaux: #6e2434;
+    --bordeaux: #4a1622;
+    --frame-arch: 7rem;
   }
   body {
     touch-action: manipulation;
@@ -26,7 +35,7 @@
     color: #f3e9d2;
   }
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 7rem;
   }
   :focus-visible {
     outline: 2px solid var(--brass-soft);
@@ -36,18 +45,13 @@
     background: var(--brass);
     color: var(--ink);
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    .lamp-glow {
-      animation: none;
-    }
-  }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #101d15; }
+  ::-webkit-scrollbar-thumb { background: #4a3a1c; border: 2px solid #101d15; }
 }
 
 @layer components {
-  /* Ziarno fotograficzne na całą stronę — faktura, nie poświata. */
+  /* Ziarno filmowe na całą stronę — faktura taśmy, nie poświata. */
   .grain::after {
     content: "";
     position: fixed;
@@ -57,41 +61,162 @@
     opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  /* Mosiężna rama obrazu: podwójna listwa. */
-  .brass-frame {
-    border: 1px solid rgb(201 162 39 / 0.75);
-    outline: 1px solid rgb(201 162 39 / 0.35);
-    outline-offset: 6px;
-    box-shadow: 0 30px 60px -18px rgb(0 0 0 / 0.75);
+  /* Ciepła winieta kinowa na brzegach kadru. */
+  .vignette::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 42%, transparent 55%, rgb(5 8 6 / 0.42) 100%);
   }
-  /* Papierowa karta menu. */
-  .paper-card {
+
+  /* --- Jedyny kształt ramy: łuk mosiężny z podwójną listwą --- */
+  .frame {
+    --frame-arch: 7rem;
+    border: 1px solid rgb(201 162 39 / 0.55);
+    border-radius: var(--frame-arch) var(--frame-arch) 1.1rem 1.1rem / var(--frame-arch) var(--frame-arch) 1.1rem 1.1rem;
+    box-shadow:
+      inset 0 0 0 1px rgb(201 162 39 / 0.22),
+      inset 0 0 0 8px rgb(0 0 0 / 0.12),
+      0 26px 50px -20px rgb(0 0 0 / 0.72);
+  }
+  .frame--sm { --frame-arch: 3.2rem; }
+  .frame--lg { --frame-arch: 11rem; }
+  .frame--velvet { background-color: var(--velvet-2); }
+  .frame--walnut { background-color: #241811; }
+  .frame--bordeaux { background-color: var(--bordeaux); }
+  .frame--paper {
     background-color: var(--paper);
     background-image:
       radial-gradient(ellipse at 20% 10%, rgb(160 120 60 / 0.14), transparent 55%),
       radial-gradient(ellipse at 85% 90%, rgb(160 120 60 / 0.12), transparent 50%);
-    box-shadow: 0 34px 70px -22px rgb(0 0 0 / 0.8);
+    border-color: rgb(138 109 47 / 0.65);
+    box-shadow:
+      inset 0 0 0 1px rgb(138 109 47 / 0.35),
+      inset 0 0 0 8px rgb(160 120 60 / 0.08),
+      0 34px 70px -22px rgb(0 0 0 / 0.8);
   }
-  /* Plakat wydarzenia: podwójna ramka jak drukowana afiszówka. */
-  .poster {
-    box-shadow: inset 0 0 0 1px rgb(201 162 39 / 0.28), 0 18px 36px -16px rgb(0 0 0 / 0.7);
-    transition: transform 160ms ease-out, border-color 160ms ease-out;
+  .frame-hover {
+    transition: transform 180ms ease-out, border-color 180ms ease-out;
   }
   @media (hover: hover) {
-    .poster:hover {
-      transform: translateY(-4px);
+    .frame-hover:hover {
+      transform: translateY(-5px);
+      border-color: rgb(201 162 39 / 0.85);
     }
   }
-  /* Oddychanie światła lampy w hero. */
-  .lamp-glow {
-    animation: lamp 6s ease-in-out infinite alternate;
+
+  /* Przyciski i pola: prostokątny język druku (świadomy wyjątek od ram). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid rgb(201 162 39 / 0.65);
+    padding: 0.85rem 1.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
   }
-  @keyframes lamp {
-    from { opacity: 0.55; }
-    to { opacity: 0.9; }
+  .btn-primary { background: var(--brass); color: var(--ink); border-color: var(--brass); }
+  .btn-primary:hover { background: var(--brass-soft); }
+  .btn-ghost { color: var(--paper); background: transparent; }
+  .btn-ghost:hover { background: rgb(201 162 39 / 0.12); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .field {
+    width: 100%;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: var(--ink);
+    color: #fff;
+    padding: 0.75rem 1rem;
   }
-  /* Podwójna linia rozdzielająca sekcje, jak w starym druku. */
+  .field::placeholder { color: #a8977a; }
+  .field-paper {
+    border-color: rgb(28 43 32 / 0.25);
+    background: #fffdf6;
+    color: #2a1e14;
+  }
+  .field-paper::placeholder { color: #7a6a52; }
+
+  /* Pasek taśmy filmowej z perforacją — kompozycyjny letterbox scen. */
+  .film-strip {
+    height: 1.4rem;
+    background-color: #0a0d0a;
+    background-image: radial-gradient(circle at 50% 50%, rgb(243 233 210 / 0.5) 2.6px, transparent 3.2px);
+    background-size: 2.2rem 100%;
+    background-position: center;
+    background-repeat: repeat-x;
+    border-block: 1px solid rgb(201 162 39 / 0.35);
+  }
+
+  /* Podwójna linia rozdzielająca, jak w starym druku. */
   .rule-double {
     border-top: 3px double rgb(201 162 39 / 0.55);
   }
+
+  /* Oddychanie światła lampy w hero. */
+  .lamp-glow { animation: lamp 6s ease-in-out infinite alternate; }
+  @keyframes lamp {
+    from { opacity: 0.5; }
+    to { opacity: 0.9; }
+  }
+
+  /* Paralaksa ilustracji hero napędzana scrollem (bez JS, tylko transform). */
+  @supports (animation-timeline: scroll()) {
+    .hero-parallax {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    @keyframes hero-drift {
+      from { transform: translateY(-2.5%) scale(1.06); }
+      to { transform: translateY(3.5%) scale(1.06); }
+    }
+  }
+
+  /* Reveal scen: treść widoczna bez JS; JS dokłada klasę gotowości. */
+  html[data-reveal="ready"] [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 640ms ease-out, transform 640ms ease-out;
+  }
+  html[data-reveal="ready"] [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Przejścia między podstronami jak cięcie montażowe z miękkim przenikaniem. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: scene-out 260ms ease-out both;
+}
+::view-transition-new(root) {
+  animation: scene-in 420ms ease-out both;
+}
+@keyframes scene-out {
+  to { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes scene-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lamp-glow, .hero-parallax { animation: none; }
+  html[data-reveal="ready"] [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+  .frame-hover { transition: none; }
+  .frame-hover:hover { transform: none; }
 }
