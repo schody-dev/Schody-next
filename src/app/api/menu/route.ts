@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/db";
+import { dedupeMenuItems } from "@/lib/menu-items";
 import { MENU_SESSION_COOKIE, pinMatches, UUID_RE, verifyMenuSessionToken } from "@/lib/pin";
 import {
   checkRateLimit,
@@ -52,7 +53,7 @@ export async function GET() {
        FROM menu_items
        ORDER BY sort_order ASC, name ASC`
     );
-    return NextResponse.json({ items: rows });
+    return NextResponse.json({ items: dedupeMenuItems(rows) });
   } catch (err) {
     console.error("GET /api/menu error:", err);
     return NextResponse.json({ error: "Nie udało się pobrać menu." }, { status: 500 });

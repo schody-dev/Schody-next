@@ -4,6 +4,7 @@ import { EditableMenu } from "@/components/EditableMenu";
 import { ReservationForm } from "@/components/ReservationForm";
 import { LocationMap } from "@/components/LocationMap";
 import { pool } from "@/db";
+import { dedupeMenuItems } from "@/lib/menu-items";
 import type { MenuItem } from "@/types/club";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ async function getMenuItems(): Promise<MenuItem[]> {
        FROM menu_items
        ORDER BY sort_order ASC, name ASC`
     );
-    return rows as MenuItem[];
+    return dedupeMenuItems(rows as MenuItem[]);
   } catch {
     return [];
   }
