@@ -27,10 +27,20 @@ CREATE TABLE IF NOT EXISTS reservations (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-INSERT INTO menu_items (category, name, description, price_pln, vibe_tag, sort_order) VALUES
+-- Seed startowego menu. Idempotentny: ponowne uruchomienie tego pliku
+-- nie dodaje duplikatów pozycji o tej samej kategorii i nazwie.
+INSERT INTO menu_items (category, name, description, price_pln, vibe_tag, sort_order)
+SELECT seed.category, seed.name, seed.description, seed.price_pln, seed.vibe_tag, seed.sort_order
+FROM (VALUES
   ('kawa_ciasta', 'Espresso / Double', 'Intensywne ziarna speciality, podawane ze szklanką wody.', 11.00, 'dzien', 1),
   ('kawa_ciasta', 'Flat White / Cappuccino', 'Aksamitna mleczna pianka na podwójnym espresso.', 16.00, 'dzien', 2),
   ('kawa_ciasta', 'Ciepłe Ciasto Czekoladowe', 'Wilgotne ciasto czekoladowe z chrupiącą skórką — idealne przy stoliku.', 22.00, 'dzien', 3),
   ('koktajle_bar', 'Schody Spritz / Negroni', 'Klasyki i autorskie drinki podawane przy pustakowym barze.', 29.00, 'wieczor', 4),
   ('koktajle_bar', 'Weekend House Tonic', 'Orzeźwiający drink na piątkowe i sobotnie sety DJ-skie.', 31.00, 'weekend', 5),
-  ('przekaski', 'Deska do Quizu / Ekipy', 'Chrupiące przekąski do dzielenia podczas pub quizu lub impro.', 38.00, 'wieczor', 6);
+  ('przekaski', 'Deska do Quizu / Ekipy', 'Chrupiące przekąski do dzielenia podczas pub quizu lub impro.', 38.00, 'wieczor', 6)
+) AS seed(category, name, description, price_pln, vibe_tag, sort_order)
+WHERE NOT EXISTS (
+  SELECT 1 FROM menu_items existing
+  WHERE existing.category = seed.category
+    AND existing.name = seed.name
+);
