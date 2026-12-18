@@ -7,11 +7,11 @@ export function HeroAndEvents() {
         <div className="rounded-3xl bg-gradient-to-br from-[#1C1512] via-[#14100E] to-[#0E1322] border border-white/12 p-7 sm:p-12 shadow-2xl overflow-hidden relative">
           <div className="max-w-3xl space-y-6 relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/8 border border-white/12 text-xs text-[#E88A3E] font-medium">
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles aria-hidden="true" className="w-3.5 h-3.5" />
               Klubokawiarnia • Plac Solny 13
             </div>
 
-            <h1 className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-6xl font-semibold leading-[1.08] text-white">
+            <h1 className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-6xl font-semibold leading-[1.08] text-white text-balance">
               Kawa, schody i wieczory z charakterem.
             </h1>
 
@@ -45,7 +45,7 @@ export function HeroAndEvents() {
           <span className="text-xs uppercase tracking-[0.2em] text-[#E88A3E] font-semibold">
             Rytm miejsca
           </span>
-          <h2 className="mt-1 font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl text-white">
+          <h2 className="mt-1 font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl text-white text-balance">
             Tydzień kulturalny i weekendowy House
           </h2>
         </div>
@@ -53,7 +53,7 @@ export function HeroAndEvents() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-6 rounded-2xl bg-[#171210] border border-white/10">
             <div className="flex items-center gap-2 text-[#E88A3E] text-xs font-bold uppercase tracking-wider">
-              <Mic2 className="w-4 h-4" /> Poniedziałek
+              <Mic2 aria-hidden="true" className="w-4 h-4" /> Poniedziałek
             </div>
             <h3 className="mt-2 font-[family-name:var(--font-fraunces)] text-xl text-white">
               Improwizacja
@@ -65,7 +65,7 @@ export function HeroAndEvents() {
 
           <div className="p-6 rounded-2xl bg-[#171210] border border-white/10">
             <div className="flex items-center gap-2 text-[#E88A3E] text-xs font-bold uppercase tracking-wider">
-              <HelpCircle className="w-4 h-4" /> Wtorek
+              <HelpCircle aria-hidden="true" className="w-4 h-4" /> Wtorek
             </div>
             <h3 className="mt-2 font-[family-name:var(--font-fraunces)] text-xl text-white">
               Pub Quiz
@@ -77,7 +77,7 @@ export function HeroAndEvents() {
 
           <div className="p-6 rounded-2xl bg-[#171210] border border-white/10">
             <div className="flex items-center gap-2 text-[#E88A3E] text-xs font-bold uppercase tracking-wider">
-              <Music className="w-4 h-4" /> Według kalendarza
+              <Music aria-hidden="true" className="w-4 h-4" /> Według kalendarza
             </div>
             <h3 className="mt-2 font-[family-name:var(--font-fraunces)] text-xl text-white">
               Muzyka na żywo
@@ -89,7 +89,7 @@ export function HeroAndEvents() {
 
           <div className="p-6 rounded-2xl bg-gradient-to-br from-[#131C33] to-[#171210] border border-[#3B82F6]/35">
             <div className="flex items-center gap-2 text-[#60A5FA] text-xs font-bold uppercase tracking-wider">
-              <Disc3 className="w-4 h-4" /> Weekendy (Pt–Sob)
+              <Disc3 aria-hidden="true" className="w-4 h-4" /> Weekendy (Pt–Sob)
             </div>
             <h3 className="mt-2 font-[family-name:var(--font-fraunces)] text-xl text-white">
               House DJs

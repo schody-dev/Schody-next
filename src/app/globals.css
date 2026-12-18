@@ -5,6 +5,8 @@
     color-scheme: dark;
   }
   body {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgb(232 138 62 / 0.25);
     background-color: #0D0B0A;
     color: #F5EFE6;
   }

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Calendar, Clock, Users, CheckCircle2, AlertCircle, Armchair } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { Calendar, Clock, Users, CheckCircle2, AlertCircle, Armchair, Loader2 } from "lucide-react";
 import type { SeatingZone } from "@/types/club";
 
 const ZONES: { id: SeatingZone; label: string; hint: string }[] = [
@@ -26,6 +26,7 @@ export function ReservationForm() {
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +53,8 @@ export function ReservationForm() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setErrorMsg(data.error ?? "Nie udało się utworzyć rezerwacji.");
+        setErrorMsg(data.error ?? "Nie udało się utworzyć rezerwacji. Sprawdź pola i spróbuj ponownie.");
+        requestAnimationFrame(() => errorRef.current?.focus());
       } else {
         setSuccessMsg(data.message);
         setGuestName("");
@@ -61,7 +63,8 @@ export function ReservationForm() {
         setNotes("");
       }
     } catch {
-      setErrorMsg("Błąd połączenia z serwerem.");
+      setErrorMsg("Błąd połączenia z serwerem. Spróbuj ponownie za chwilę.");
+      requestAnimationFrame(() => errorRef.current?.focus());
     } finally {
       setSubmitting(false);
     }
@@ -72,9 +75,9 @@ export function ReservationForm() {
       <div className="rounded-3xl bg-[#161210] border border-white/12 p-6 sm:p-10 shadow-2xl">
         <div className="mb-8">
           <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#3B82F6] font-semibold">
-            <Armchair className="w-3.5 h-3.5" /> Rezerwacja stolika
+            <Armchair aria-hidden="true" className="w-3.5 h-3.5" /> Rezerwacja stolika
           </span>
-          <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl text-white">
+          <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl text-white text-balance">
             Zarezerwuj miejsce na Schodach
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#C9BEB2]">
@@ -84,14 +87,14 @@ export function ReservationForm() {
 
         {successMsg && (
           <div role="status" aria-live="polite" className="mb-6 p-4 rounded-2xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 flex items-start gap-3 text-sm">
-            <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" />
+            <CheckCircle2 aria-hidden="true" className="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {errorMsg && (
-          <div role="alert" className="mb-6 p-4 rounded-2xl bg-red-950/70 border border-red-500/40 text-red-200 flex items-start gap-3 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-400" />
+          <div ref={errorRef} tabIndex={-1} role="alert" className="mb-6 p-4 rounded-2xl bg-red-950/70 border border-red-500/40 text-red-200 flex items-start gap-3 text-sm">
+            <AlertCircle aria-hidden="true" className="w-5 h-5 shrink-0 mt-0.5 text-red-400" />
             <span>{errorMsg}</span>
           </div>
         )}
@@ -137,6 +140,7 @@ export function ReservationForm() {
                 id="guest-email"
                 name="guest-email"
                 autoComplete="email"
+                spellCheck={false}
                 value={guestEmail}
                 onChange={(e) => setGuestEmail(e.target.value)}
                 placeholder="jan@domena.pl"
@@ -153,6 +157,7 @@ export function ReservationForm() {
                 id="guest-phone"
                 name="guest-phone"
                 autoComplete="tel"
+                inputMode="tel"
                 required
                 value={guestPhone}
                 onChange={(e) => setGuestPhone(e.target.value)}
@@ -165,7 +170,7 @@ export function ReservationForm() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label htmlFor="reservation-date" className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
-                <Calendar className="w-3.5 h-3.5 text-[#E88A3E]" /> Data *
+                <Calendar aria-hidden="true" className="w-3.5 h-3.5 text-[#E88A3E]" /> Data *
               </label>
               <input
                 type="date"
@@ -180,7 +185,7 @@ export function ReservationForm() {
 
             <div>
               <label htmlFor="reservation-time" className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
-                <Clock className="w-3.5 h-3.5 text-[#E88A3E]" /> Godzina *
+                <Clock aria-hidden="true" className="w-3.5 h-3.5 text-[#E88A3E]" /> Godzina *
               </label>
               <input
                 type="time"
@@ -195,11 +200,12 @@ export function ReservationForm() {
 
             <div>
               <label htmlFor="guests-count" className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
-                <Users className="w-3.5 h-3.5 text-[#E88A3E]" /> Liczba osób *
+                <Users aria-hidden="true" className="w-3.5 h-3.5 text-[#E88A3E]" /> Liczba osób *
               </label>
               <input
                 type="number"
                 id="guests-count"
+                inputMode="numeric"
                 name="guests-count"
                 required
                 min={1}
@@ -268,7 +274,7 @@ export function ReservationForm() {
                 name="notes"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Np. nazwa drużyny na quiz..."
+                placeholder="Np. nazwa drużyny na quiz…"
                 className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
               />
             </div>
@@ -279,7 +285,7 @@ export function ReservationForm() {
             disabled={submitting}
             className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#E88A3E] text-[#0D0B0A] font-bold text-sm hover:bg-[#f2964b] disabled:opacity-60 transition cursor-pointer"
           >
-            {submitting ? "Zapisywanie..." : "Potwierdź rezerwację"}
+            {submitting ? (<><Loader2 aria-hidden="true" className="mr-2 inline h-4 w-4 animate-spin" />Zapisywanie…</>) : "Potwierdź rezerwację"}
           </button>
           <p className="text-xs text-[#A89C90]">
             Bez przedpłaty. Rezerwację zapiszemy od razu — jeśli plany się zmienią, daj nam znać telefonicznie.
