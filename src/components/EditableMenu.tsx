@@ -480,7 +480,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
       <div className="mt-8">
         <a
           href="/rezerwacja"
-          className="btn btn-primary"
+          className="btn btn-primary btn-squircle"
         >
           Zarezerwuj stolik i spróbuj na miejscu
         </a>
