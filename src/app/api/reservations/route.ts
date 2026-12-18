@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/db";
+import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const ALLOWED_ZONES = new Set([
   "sala_glowna",
@@ -8,9 +9,44 @@ const ALLOWED_ZONES = new Set([
   "parkiet_house",
 ]);
 
+const RESERVATION_LIMIT = 10;
+const RESERVATION_WINDOW_MS = 60 * 60 * 1000;
+
+/** Bieżąca data i godzina w strefie lokalu jako "YYYY-MM-DDTHH:mm". */
+function warsawNow(): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Warsaw",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+}
+
 export async function POST(req: NextRequest) {
   try {
+    const limit = consumeRateLimit(
+      `reservations:${getClientIp(req)}`,
+      RESERVATION_LIMIT,
+      RESERVATION_WINDOW_MS
+    );
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Zbyt wiele prób rezerwacji. Spróbuj ponownie później." },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } }
+      );
+    }
+
     const body = await req.json().catch(() => ({}));
+
+    // Honeypot: pole ukryte w formularzu, wypełniają je tylko boty.
+    if (String(body.company_website ?? "").trim().length > 0) {
+      return NextResponse.json({ error: "Nie udało się zapisać rezerwacji." }, { status: 400 });
+    }
 
     const guestName = String(body.guest_name ?? "").trim();
     const guestEmail = String(body.guest_email ?? "").trim();
@@ -38,11 +74,14 @@ export async function POST(req: NextRequest) {
     if (!dateRegex.test(reservationDate) || !timeRegex.test(reservationTime)) {
       return NextResponse.json({ error: "Wybierz poprawną datę i godzinę." }, { status: 400 });
     }
+    const [hour, minute] = reservationTime.split(":").map(Number);
     const parsed = new Date(`${reservationDate}T${reservationTime}:00Z`);
     if (
+      hour > 23 ||
+      minute > 59 ||
       Number.isNaN(parsed.getTime()) ||
       parsed.toISOString().slice(0, 10) !== reservationDate ||
-      reservationDate < new Date().toISOString().slice(0, 10)
+      `${reservationDate}T${reservationTime}` <= warsawNow()
     ) {
       return NextResponse.json({ error: "Wybierz poprawną, przyszłą datę i godzinę." }, { status: 400 });
     }

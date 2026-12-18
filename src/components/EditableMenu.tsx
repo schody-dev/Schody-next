@@ -47,7 +47,6 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
 
   const [unlocked, setUnlocked] = useState(false);
   const [pinPromptOpen, setPinPromptOpen] = useState(false);
-  const [pin, setPin] = useState("");
   const [pinInput, setPinInput] = useState("");
   const [pinError, setPinError] = useState<string | null>(null);
 
@@ -74,10 +73,14 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
         body: JSON.stringify({ pin: pinInput.trim() }),
       });
       if (!res.ok) {
-        setPinError("Nieprawidłowy PIN.");
+        const data = await res.json().catch(() => ({}));
+        setPinError(
+          res.status === 401
+            ? "Nieprawidłowy PIN."
+            : data.error ?? "Nie udało się zalogować. Spróbuj ponownie."
+        );
         return;
       }
-      setPin(pinInput.trim());
       setUnlocked(true);
       setPinPromptOpen(false);
       setPinInput("");
@@ -87,10 +90,21 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
     }
   };
 
+  // Po zalogowaniu serwer ustawia cookie sesji httpOnly; PIN nie jest
+  // przechowywany w stanie komponentu ani wysyłany przy kolejnych operacjach.
   const authHeaders = () => ({
     "Content-Type": "application/json",
-    "x-menu-pin": pin,
   });
+
+  const handleLock = async () => {
+    setUnlocked(false);
+    setEditingId(null);
+    try {
+      await fetch("/api/menu/auth", { method: "DELETE" });
+    } catch {
+      // Sesja i tak wygaśnie po stronie serwera; UI jest już zablokowane.
+    }
+  };
 
   const startEdit = (item: MenuItem) => {
     setEditingId(item.id);
@@ -106,7 +120,6 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
       headers: authHeaders(),
       body: JSON.stringify({
         id,
-        pin,
         name: editName,
         price_pln: Number(editPrice),
         description: editDesc,
@@ -126,7 +139,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
     const res = await fetch("/api/menu", {
       method: "PATCH",
       headers: authHeaders(),
-      body: JSON.stringify({ id: item.id, pin, is_available: !item.is_available }),
+      body: JSON.stringify({ id: item.id, is_available: !item.is_available }),
     });
     const data = await res.json();
     if (res.ok) {
@@ -143,7 +156,6 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
       method: "POST",
       headers: authHeaders(),
       body: JSON.stringify({
-        pin,
         category: activeCategory,
         name: newName,
         description: newDesc,
@@ -166,7 +178,6 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
   const handleDelete = async (id: string) => {
     const res = await fetch(`/api/menu?id=${encodeURIComponent(id)}`, {
       method: "DELETE",
-      headers: { "x-menu-pin": pin },
     });
     if (res.ok) {
       setItems((prev) => prev.filter((it) => it.id !== id));
@@ -194,11 +205,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
         {unlocked ? (
           <button
             type="button"
-            onClick={() => {
-              setUnlocked(false);
-              setPin("");
-              setEditingId(null);
-            }}
+            onClick={handleLock}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#E88A3E] text-[#0D0B0A] hover:bg-[#f2964b] transition cursor-pointer"
           >
             <Unlock className="w-4 h-4" />
@@ -214,7 +221,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[#1A1512] text-[#F5EFE6] border border-white/15 hover:border-[#E88A3E]/60 transition cursor-pointer"
           >
             <Lock className="w-4 h-4 text-[#E88A3E]" />
-            Edytuj menu (PIN)
+            Edytuj menu
           </button>
         )}
       </div>
@@ -226,11 +233,10 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
         >
           <input
             type="password"
-            inputMode="numeric"
-            maxLength={6}
+            autoComplete="current-password"
             value={pinInput}
             onChange={(e) => setPinInput(e.target.value)}
-            placeholder="Wpisz PIN"
+            placeholder="Wpisz PIN lub hasło administratora"
             className="px-4 py-2.5 rounded-xl bg-[#0D0B0A] border border-white/15 text-white text-sm tracking-widest"
           />
           <button

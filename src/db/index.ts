@@ -9,7 +9,12 @@ function createPool(): Pool {
   }
   const p = new Pool({
     connectionString,
-    ssl: { rejectUnauthorized: false },
+    // Domyślnie weryfikujemy certyfikat serwera bazy. Wyłączenie weryfikacji
+    // (DATABASE_SSL_REJECT_UNAUTHORIZED=false) zostaje jako świadomy wyjątek
+    // dla dostawców z certyfikatem self-signed.
+    ssl: {
+      rejectUnauthorized: process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== "false",
+    },
     max: 5,
   });
   p.on("error", (err) => console.error("Błąd puli PostgreSQL:", err));

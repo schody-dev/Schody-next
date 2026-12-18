@@ -21,6 +21,7 @@ export function ReservationForm() {
   const [zone, setZone] = useState<SeatingZone>("sala_glowna");
   const [eventContext, setEventContext] = useState("Kawa & ciasto w ciągu dnia");
   const [notes, setNotes] = useState("");
+  const [companyWebsite, setCompanyWebsite] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -46,6 +47,7 @@ export function ReservationForm() {
           zone,
           event_context: eventContext,
           notes,
+          company_website: companyWebsite,
         }),
       });
       const data = await res.json();
@@ -95,6 +97,19 @@ export function ReservationForm() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Honeypot antyspamowy: niewidoczny dla ludzi, boty zwykle go wypełniają. */}
+          <div aria-hidden="true" className="hidden">
+            <label>
+              Strona firmy
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={companyWebsite}
+                onChange={(e) => setCompanyWebsite(e.target.value)}
+              />
+            </label>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
