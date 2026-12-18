@@ -83,14 +83,14 @@ export function ReservationForm() {
         </div>
 
         {successMsg && (
-          <div className="mb-6 p-4 rounded-2xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 flex items-start gap-3 text-sm">
+          <div role="status" aria-live="polite" className="mb-6 p-4 rounded-2xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 flex items-start gap-3 text-sm">
             <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {errorMsg && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-950/70 border border-red-500/40 text-red-200 flex items-start gap-3 text-sm">
+          <div role="alert" className="mb-6 p-4 rounded-2xl bg-red-950/70 border border-red-500/40 text-red-200 flex items-start gap-3 text-sm">
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-400" />
             <span>{errorMsg}</span>
           </div>
@@ -112,11 +112,14 @@ export function ReservationForm() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+              <label htmlFor="guest-name" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
                 Imię i nazwisko *
               </label>
               <input
                 type="text"
+                id="guest-name"
+                name="guest-name"
+                autoComplete="name"
                 required
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
@@ -126,12 +129,14 @@ export function ReservationForm() {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
-                E-mail *
+              <label htmlFor="guest-email" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+                E-mail (opcjonalnie)
               </label>
               <input
                 type="email"
-                required
+                id="guest-email"
+                name="guest-email"
+                autoComplete="email"
                 value={guestEmail}
                 onChange={(e) => setGuestEmail(e.target.value)}
                 placeholder="jan@domena.pl"
@@ -140,11 +145,14 @@ export function ReservationForm() {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+              <label htmlFor="guest-phone" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
                 Telefon *
               </label>
               <input
                 type="tel"
+                id="guest-phone"
+                name="guest-phone"
+                autoComplete="tel"
                 required
                 value={guestPhone}
                 onChange={(e) => setGuestPhone(e.target.value)}
@@ -156,11 +164,13 @@ export function ReservationForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+              <label htmlFor="reservation-date" className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
                 <Calendar className="w-3.5 h-3.5 text-[#E88A3E]" /> Data *
               </label>
               <input
                 type="date"
+                id="reservation-date"
+                name="reservation-date"
                 required
                 value={reservationDate}
                 onChange={(e) => setReservationDate(e.target.value)}
@@ -169,11 +179,13 @@ export function ReservationForm() {
             </div>
 
             <div>
-              <label className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+              <label htmlFor="reservation-time" className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
                 <Clock className="w-3.5 h-3.5 text-[#E88A3E]" /> Godzina *
               </label>
               <input
                 type="time"
+                id="reservation-time"
+                name="reservation-time"
                 required
                 value={reservationTime}
                 onChange={(e) => setReservationTime(e.target.value)}
@@ -182,11 +194,13 @@ export function ReservationForm() {
             </div>
 
             <div>
-              <label className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+              <label htmlFor="guests-count" className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
                 <Users className="w-3.5 h-3.5 text-[#E88A3E]" /> Liczba osób *
               </label>
               <input
                 type="number"
+                id="guests-count"
+                name="guests-count"
                 required
                 min={1}
                 max={30}
@@ -198,10 +212,10 @@ export function ReservationForm() {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+            <span id="zone-label" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
               Strefa lokalu
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            </span>
+            <div role="group" aria-labelledby="zone-label" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {ZONES.map((z) => {
                 const selected = zone === z.id;
                 return (
@@ -209,6 +223,7 @@ export function ReservationForm() {
                     key={z.id}
                     type="button"
                     onClick={() => setZone(z.id)}
+                    aria-pressed={selected}
                     className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
                       selected
                         ? "bg-[#231B16] border-[#E88A3E]"
@@ -225,10 +240,12 @@ export function ReservationForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+              <label htmlFor="event-context" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
                 Wydarzenie / klimat
               </label>
               <select
+                id="event-context"
+                name="event-context"
                 value={eventContext}
                 onChange={(e) => setEventContext(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
@@ -242,11 +259,13 @@ export function ReservationForm() {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
+              <label htmlFor="notes" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
                 Uwagi (opcjonalnie)
               </label>
               <input
                 type="text"
+                id="notes"
+                name="notes"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Np. nazwa drużyny na quiz..."
@@ -262,6 +281,9 @@ export function ReservationForm() {
           >
             {submitting ? "Zapisywanie..." : "Potwierdź rezerwację"}
           </button>
+          <p className="text-xs text-[#A89C90]">
+            Bez przedpłaty. Rezerwację zapiszemy od razu — jeśli plany się zmienią, daj nam znać telefonicznie.
+          </p>
         </form>
       </div>
     </section>

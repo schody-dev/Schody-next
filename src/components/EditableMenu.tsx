@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Coffee,
   Wine,
@@ -46,6 +46,11 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("kawa_ciasta");
 
   const [unlocked, setUnlocked] = useState(false);
+  // Przycisk edycji widzi tylko obsługa: strona otwarta z parametrem ?admin.
+  const [adminMode, setAdminMode] = useState(false);
+  useEffect(() => {
+    setAdminMode(new URLSearchParams(window.location.search).has("admin"));
+  }, []);
   const [pinPromptOpen, setPinPromptOpen] = useState(false);
   const [pinInput, setPinInput] = useState("");
   const [pinError, setPinError] = useState<string | null>(null);
@@ -198,11 +203,11 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
             Menu Schodów
           </h2>
           <p className="mt-2 text-[#C9BEB2] max-w-xl">
-            Kawa z rana, ciasto przy stoliku, koktajle pod barem i przekąski na wieczorne wydarzenia.
+            Wybrane pozycje: kawa z rana, ciasto przy stoliku, koktajle pod barem i przekąski na wieczorne wydarzenia. Pełna karta czeka w lokalu.
           </p>
         </div>
 
-        {unlocked ? (
+        {!adminMode && !unlocked ? null : unlocked ? (
           <button
             type="button"
             onClick={handleLock}
@@ -259,6 +264,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
+              aria-pressed={active}
               className={`text-left p-4 rounded-2xl border transition cursor-pointer ${
                 active
                   ? "bg-[#231B16] border-[#E88A3E]"
@@ -276,13 +282,18 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
       </div>
 
       {statusMsg && (
-        <div className="mb-6 px-4 py-3 rounded-xl bg-[#1F1915] border border-[#E88A3E]/40 text-sm text-[#F5EFE6]">
+        <div role="status" aria-live="polite" className="mb-6 px-4 py-3 rounded-xl bg-[#1F1915] border border-[#E88A3E]/40 text-sm text-[#F5EFE6]">
           {statusMsg}
         </div>
       )}
 
       <div className="rounded-3xl bg-[#F6F1EA] text-[#171210] p-6 sm:p-8 shadow-2xl border border-white/10">
         <div className="divide-y divide-[#171210]/12">
+          {visibleItems.length === 0 && (
+            <p className="py-8 text-center text-sm text-[#171210]/70">
+              Menu chwilowo niedostępne online — pełną kartę znajdziesz w lokalu przy Placu Solnym 13.
+            </p>
+          )}
           {visibleItems.map((item) => {
             const isEditing = editingId === item.id;
             return (
@@ -449,6 +460,15 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
             </button>
           </form>
         )}
+      </div>
+
+      <div className="mt-8">
+        <a
+          href="#rezerwacja"
+          className="inline-flex px-6 py-3 rounded-xl bg-[#E88A3E] text-[#0D0B0A] font-bold text-sm hover:bg-[#f2964b] transition"
+        >
+          Zarezerwuj stolik i spróbuj na miejscu
+        </a>
       </div>
     </section>
   );

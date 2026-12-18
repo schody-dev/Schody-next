@@ -72,6 +72,12 @@ export function LocationMap() {
             <Navigation className="w-4 h-4 text-[#E88A3E]" />
             Otwórz w Mapach Google
           </a>
+          <a
+            href="#rezerwacja"
+            className="mt-3 sm:mt-8 sm:ml-3 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E88A3E] text-[#0D0B0A] text-sm font-bold hover:bg-[#f2964b] transition"
+          >
+            Zarezerwuj stolik
+          </a>
         </div>
 
         <div className="lg:col-span-7 min-h-[360px] rounded-3xl overflow-hidden border border-white/12 bg-[#161210]">

@@ -99,6 +99,16 @@ export function HeroAndEvents() {
             </p>
           </div>
         </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#rezerwacja"
+            className="px-6 py-3 rounded-xl bg-[#E88A3E] text-[#0D0B0A] font-bold text-sm hover:bg-[#f2964b] transition"
+          >
+            Zarezerwuj stolik na wydarzenie
+          </a>
+          <span className="text-sm text-[#A89C90]">Na quiz i impro stoliki znikają najszybciej.</span>
+        </div>
       </section>
     </>
   );
