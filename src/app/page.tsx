@@ -27,8 +27,14 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#tresc"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-xl focus:bg-[#E88A3E] focus:px-4 focus:py-2 focus:font-bold focus:text-[#0D0B0A]"
+      >
+        Przejdź do treści
+      </a>
       <Navbar />
-      <main className="flex-1">
+      <main id="tresc" className="flex-1">
         <HeroAndEvents />
         <EditableMenu initialItems={initialMenu} />
         <ReservationForm />

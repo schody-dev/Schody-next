@@ -17,13 +17,13 @@ export function Navbar() {
 
         <nav className="hidden md:flex items-center gap-6 text-sm text-[#D6CCC0]">
           <a href="#wydarzenia" className="hover:text-white transition flex items-center gap-1.5">
-            <CalendarDays className="w-4 h-4 text-[#E88A3E]" /> Wydarzenia
+            <CalendarDays aria-hidden="true" className="w-4 h-4 text-[#E88A3E]" /> Wydarzenia
           </a>
           <a href="#menu" className="hover:text-white transition flex items-center gap-1.5">
-            <UtensilsCrossed className="w-4 h-4 text-[#E88A3E]" /> Menu
+            <UtensilsCrossed aria-hidden="true" className="w-4 h-4 text-[#E88A3E]" /> Menu
           </a>
           <a href="#kontakt" className="hover:text-white transition flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-[#E88A3E]" /> Kontakt i mapa
+            <MapPin aria-hidden="true" className="w-4 h-4 text-[#E88A3E]" /> Kontakt i mapa
           </a>
         </nav>
 
@@ -31,7 +31,7 @@ export function Navbar() {
           href="#rezerwacja"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#E88A3E] text-[#0D0B0A] text-sm font-bold hover:bg-[#f2964b] transition"
         >
-          <Armchair className="w-4 h-4" />
+          <Armchair aria-hidden="true" className="w-4 h-4" />
           <span>Zarezerwuj</span>
         </a>
       </div>

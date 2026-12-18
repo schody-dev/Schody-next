@@ -13,16 +13,16 @@ export function LocationMap() {
           <div className="space-y-5">
             <div>
               <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E88A3E] font-semibold">
-                <MapPin className="w-3.5 h-3.5" /> Jak trafić
+                <MapPin aria-hidden="true" className="w-3.5 h-3.5" /> Jak trafić
               </span>
-              <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl text-white">
+              <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl text-white text-balance">
                 Schody — Plac Solny 13
               </h2>
             </div>
 
             <div className="space-y-3 text-sm text-[#E5DDD3]">
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
+                <MapPin aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
                 <div>
                   <div className="font-semibold text-white">Adres</div>
                   <div className="text-[#B8ACA0]">{address}</div>
@@ -30,7 +30,7 @@ export function LocationMap() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mic2 className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
+                <Mic2 aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
                 <div>
                   <span className="font-semibold text-white">Poniedziałek:</span>{" "}
                   <span className="text-[#B8ACA0]">Improwizacja</span>
@@ -38,7 +38,7 @@ export function LocationMap() {
               </div>
 
               <div className="flex items-start gap-3">
-                <HelpCircle className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
+                <HelpCircle aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
                 <div>
                   <span className="font-semibold text-white">Wtorek:</span>{" "}
                   <span className="text-[#B8ACA0]">Pub quiz</span>
@@ -46,7 +46,7 @@ export function LocationMap() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Music className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
+                <Music aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
                 <div>
                   <span className="font-semibold text-white">Muzyka na żywo:</span>{" "}
                   <span className="text-[#B8ACA0]">Według kalendarza</span>
@@ -54,7 +54,7 @@ export function LocationMap() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Disc3 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-1" />
+                <Disc3 aria-hidden="true" className="w-4 h-4 text-[#3B82F6] shrink-0 mt-1" />
                 <div>
                   <span className="font-semibold text-white">Weekendy:</span>{" "}
                   <span className="text-[#93C5FD]">House DJs</span>
@@ -69,7 +69,7 @@ export function LocationMap() {
             rel="noopener noreferrer"
             className="mt-8 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold transition"
           >
-            <Navigation className="w-4 h-4 text-[#E88A3E]" />
+            <Navigation aria-hidden="true" className="w-4 h-4 text-[#E88A3E]" />
             Otwórz w Mapach Google
           </a>
           <a

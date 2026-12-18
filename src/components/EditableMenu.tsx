@@ -49,13 +49,19 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
   // Przycisk edycji widzi tylko obsługa: strona otwarta z parametrem ?admin.
   const [adminMode, setAdminMode] = useState(false);
   useEffect(() => {
-    setAdminMode(new URLSearchParams(window.location.search).has("admin"));
+    const params = new URLSearchParams(window.location.search);
+    setAdminMode(params.has("admin"));
+    const menu = params.get("menu");
+    if (menu === "kawa_ciasta" || menu === "koktajle_bar" || menu === "przekaski") {
+      setActiveCategory(menu);
+    }
   }, []);
   const [pinPromptOpen, setPinPromptOpen] = useState(false);
   const [pinInput, setPinInput] = useState("");
   const [pinError, setPinError] = useState<string | null>(null);
 
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
   const [editPrice, setEditPrice] = useState("");
   const [editDesc, setEditDesc] = useState("");
@@ -197,9 +203,9 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E88A3E] font-semibold">
-            <Sparkles className="w-3.5 h-3.5" /> Karta lokalu
+            <Sparkles aria-hidden="true" className="w-3.5 h-3.5" /> Karta lokalu
           </span>
-          <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl text-white">
+          <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl text-white text-balance">
             Menu Schodów
           </h2>
           <p className="mt-2 text-[#C9BEB2] max-w-xl">
@@ -213,7 +219,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
             onClick={handleLock}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#E88A3E] text-[#0D0B0A] hover:bg-[#f2964b] transition cursor-pointer"
           >
-            <Unlock className="w-4 h-4" />
+            <Unlock aria-hidden="true" className="w-4 h-4" />
             Zablokuj edycję menu
           </button>
         ) : (
@@ -225,7 +231,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
             }}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[#1A1512] text-[#F5EFE6] border border-white/15 hover:border-[#E88A3E]/60 transition cursor-pointer"
           >
-            <Lock className="w-4 h-4 text-[#E88A3E]" />
+            <Lock aria-hidden="true" className="w-4 h-4 text-[#E88A3E]" />
             Edytuj menu
           </button>
         )}
@@ -241,7 +247,8 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
             autoComplete="current-password"
             value={pinInput}
             onChange={(e) => setPinInput(e.target.value)}
-            placeholder="Wpisz PIN lub hasło administratora"
+            aria-label="Hasło administratora"
+              placeholder="Wpisz PIN lub hasło administratora"
             className="px-4 py-2.5 rounded-xl bg-[#0D0B0A] border border-white/15 text-white text-sm tracking-widest"
           />
           <button
@@ -263,7 +270,12 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
             <button
               key={cat}
               type="button"
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => {
+                setActiveCategory(cat);
+                const url = new URL(window.location.href);
+                url.searchParams.set("menu", cat);
+                window.history.replaceState(null, "", url);
+              }}
               aria-pressed={active}
               className={`text-left p-4 rounded-2xl border transition cursor-pointer ${
                 active
@@ -272,7 +284,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
               }`}
             >
               <div className="flex items-center gap-2.5 text-white font-semibold">
-                <Icon className={`w-4 h-4 ${active ? "text-[#E88A3E]" : "text-[#A89C90]"}`} />
+                <Icon aria-hidden="true" className={`w-4 h-4 ${active ? "text-[#E88A3E]" : "text-[#A89C90]"}`} />
                 <span>{Meta.label}</span>
               </div>
               <p className="mt-1 text-xs text-[#A89C90]">{Meta.subtitle}</p>
@@ -307,6 +319,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                   <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-3">
                     <input
                       type="text"
+                      aria-label="Nazwa pozycji"
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
                       className="sm:col-span-5 px-3 py-2 rounded-lg bg-white border border-[#171210]/20 text-sm font-medium"
@@ -314,12 +327,14 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                     <input
                       type="number"
                       step="0.5"
+                      aria-label="Cena pozycji w złotych"
                       value={editPrice}
                       onChange={(e) => setEditPrice(e.target.value)}
                       className="sm:col-span-2 px-3 py-2 rounded-lg bg-white border border-[#171210]/20 text-sm font-semibold"
                     />
                     <input
                       type="text"
+                      aria-label="Opis pozycji"
                       value={editDesc}
                       onChange={(e) => setEditDesc(e.target.value)}
                       className="sm:col-span-5 px-3 py-2 rounded-lg bg-white border border-[#171210]/20 text-sm"
@@ -349,7 +364,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                 <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                   {!isEditing && (
                     <span className="font-bold text-lg text-[#171210] tabular-nums">
-                      {item.price_pln.toFixed(2).replace(".", ",")} zł
+                      {new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN" }).format(item.price_pln)}
                     </span>
                   )}
 
@@ -362,16 +377,18 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                             onClick={() => saveEdit(item.id)}
                             className="p-2 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer"
                             title="Zapisz"
+                            aria-label={`Zapisz zmiany: ${item.name}`}
                           >
-                            <Check className="w-4 h-4" />
+                            <Check aria-hidden="true" className="w-4 h-4" />
                           </button>
                           <button
                             type="button"
                             onClick={() => setEditingId(null)}
                             className="p-2 rounded-lg bg-[#171210]/10 text-[#171210] hover:bg-[#171210]/20 cursor-pointer"
                             title="Anuluj"
+                            aria-label="Anuluj edycję"
                           >
-                            <X className="w-4 h-4" />
+                            <X aria-hidden="true" className="w-4 h-4" />
                           </button>
                         </>
                       ) : (
@@ -381,8 +398,9 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                             onClick={() => startEdit(item)}
                             className="p-2 rounded-lg bg-[#171210]/10 text-[#171210] hover:bg-[#171210]/20 cursor-pointer"
                             title="Edytuj"
+                            aria-label={`Edytuj: ${item.name}`}
                           >
-                            <Pencil className="w-4 h-4" />
+                            <Pencil aria-hidden="true" className="w-4 h-4" />
                           </button>
                           <button
                             type="button"
@@ -393,11 +411,19 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleDelete(item.id)}
+                            onClick={() => {
+                              if (confirmDeleteId === item.id) {
+                                setConfirmDeleteId(null);
+                                handleDelete(item.id);
+                              } else {
+                                setConfirmDeleteId(item.id);
+                              }
+                            }}
                             className="p-2 rounded-lg bg-[#C83E2B]/12 text-[#C83E2B] hover:bg-[#C83E2B]/22 cursor-pointer"
                             title="Usuń"
+                            aria-label={`Usuń: ${item.name}`}
                           >
-                            <Trash2 className="w-4 h-4" />
+                            {confirmDeleteId === item.id ? <span className="px-1 text-xs font-bold">Na pewno?</span> : <Trash2 aria-hidden="true" className="w-4 h-4" />}
                           </button>
                         </>
                       )}
@@ -422,6 +448,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
               required
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
+              aria-label="Nazwa nowej pozycji"
               placeholder="Nazwa pozycji"
               className="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-white border border-[#171210]/20 text-sm"
             />
@@ -432,10 +459,12 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
               min="0"
               value={newPrice}
               onChange={(e) => setNewPrice(e.target.value)}
+              aria-label="Cena nowej pozycji w złotych"
               placeholder="Cena (zł)"
               className="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white border border-[#171210]/20 text-sm"
             />
             <select
+              aria-label="Pora dnia nowej pozycji"
               value={newVibe}
               onChange={(e) => setNewVibe(e.target.value)}
               className="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white border border-[#171210]/20 text-sm"
@@ -449,14 +478,15 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
               type="text"
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
-              placeholder="Opis..."
+              aria-label="Opis nowej pozycji"
+              placeholder="Opis…"
               className="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white border border-[#171210]/20 text-sm"
             />
             <button
               type="submit"
               className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#171210] text-white text-sm font-semibold hover:bg-[#2B221E] transition cursor-pointer"
             >
-              <Plus className="w-4 h-4" /> Dodaj
+              <Plus aria-hidden="true" className="w-4 h-4" /> Dodaj
             </button>
           </form>
         )}
