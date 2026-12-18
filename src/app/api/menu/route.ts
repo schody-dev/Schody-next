@@ -1,13 +1,48 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/db";
+import { MENU_SESSION_COOKIE, pinMatches, UUID_RE, verifyMenuSessionToken } from "@/lib/pin";
+import {
+  checkRateLimit,
+  clearRateLimit,
+  getClientIp,
+  recordRateLimitHit,
+} from "@/lib/rate-limit";
 
 const ALLOWED_CATEGORIES = new Set(["kawa_ciasta", "koktajle_bar", "przekaski"]);
-const ADMIN_PIN = process.env.MENU_ADMIN_PIN ?? "2137";
 
-function isPinValid(req: NextRequest, bodyPin?: unknown): boolean {
+const AUTH_FAILURE_LIMIT = 5;
+const AUTH_FAILURE_WINDOW_MS = 15 * 60 * 1000;
+
+/**
+ * Autoryzacja zapisu menu: sesja z cookie httpOnly (ustawiana po zalogowaniu)
+ * albo — dla zgodności z narzędziami API — PIN w nagłówku/body. Nieudane próby
+ * z PIN-em podlegają temu samemu limitowi co endpoint logowania, żeby nie dało
+ * się go ominąć, zgadując PIN bezpośrednio na /api/menu.
+ * Zwraca odpowiedź błędu albo null, gdy żądanie jest autoryzowane.
+ */
+function authorizeMenuWrite(req: NextRequest, bodyPin?: unknown): NextResponse | null {
+  if (verifyMenuSessionToken(req.cookies.get(MENU_SESSION_COOKIE)?.value)) {
+    return null;
+  }
+
+  const key = `menu-auth:${getClientIp(req)}`;
+  const limit = checkRateLimit(key, AUTH_FAILURE_LIMIT, AUTH_FAILURE_WINDOW_MS);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Zbyt wiele nieudanych prób. Spróbuj ponownie później." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } }
+    );
+  }
+
   const headerPin = req.headers.get("x-menu-pin");
   const candidate = typeof bodyPin === "string" && bodyPin.length > 0 ? bodyPin : headerPin;
-  return candidate === ADMIN_PIN;
+  if (pinMatches(candidate)) {
+    clearRateLimit(key);
+    return null;
+  }
+
+  recordRateLimitHit(key, AUTH_FAILURE_WINDOW_MS);
+  return NextResponse.json({ error: "Nieprawidłowy PIN." }, { status: 401 });
 }
 
 export async function GET() {
@@ -27,9 +62,8 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    if (!isPinValid(req, body.pin)) {
-      return NextResponse.json({ error: "Nieprawidłowy PIN." }, { status: 401 });
-    }
+    const authError = authorizeMenuWrite(req, body.pin);
+    if (authError) return authError;
 
     const category = String(body.category ?? "");
     const name = String(body.name ?? "").trim();
@@ -42,6 +76,9 @@ export async function POST(req: NextRequest) {
     }
     if (name.length < 2 || name.length > 120) {
       return NextResponse.json({ error: "Nazwa pozycji musi mieć od 2 do 120 znaków." }, { status: 400 });
+    }
+    if (description.length > 500) {
+      return NextResponse.json({ error: "Opis pozycji może mieć maksymalnie 500 znaków." }, { status: 400 });
     }
     if (!Number.isFinite(pricePln) || pricePln < 0 || pricePln > 2000) {
       return NextResponse.json({ error: "Podaj poprawną cenę w PLN." }, { status: 400 });
@@ -64,13 +101,12 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    if (!isPinValid(req, body.pin)) {
-      return NextResponse.json({ error: "Nieprawidłowy PIN." }, { status: 401 });
-    }
+    const authError = authorizeMenuWrite(req, body.pin);
+    if (authError) return authError;
 
     const id = String(body.id ?? "");
-    if (!id) {
-      return NextResponse.json({ error: "Brak ID pozycji." }, { status: 400 });
+    if (!UUID_RE.test(id)) {
+      return NextResponse.json({ error: "Brak lub nieprawidłowe ID pozycji." }, { status: 400 });
     }
 
     const { rows: existing } = await pool.query(`SELECT * FROM menu_items WHERE id = $1`, [id]);
@@ -86,7 +122,14 @@ export async function PATCH(req: NextRequest) {
     const isAvailable =
       body.is_available !== undefined ? Boolean(body.is_available) : Boolean(current.is_available);
 
-    if (name.length < 2 || !Number.isFinite(pricePln) || pricePln < 0) {
+    if (
+      name.length < 2 ||
+      name.length > 120 ||
+      description.length > 500 ||
+      !Number.isFinite(pricePln) ||
+      pricePln < 0 ||
+      pricePln > 2000
+    ) {
       return NextResponse.json({ error: "Nieprawidłowe dane edycji." }, { status: 400 });
     }
 
@@ -107,14 +150,13 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
-    if (!isPinValid(req)) {
-      return NextResponse.json({ error: "Nieprawidłowy PIN." }, { status: 401 });
-    }
+    const authError = authorizeMenuWrite(req);
+    if (authError) return authError;
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id") ?? "";
-    if (!id) {
-      return NextResponse.json({ error: "Brak parametru id." }, { status: 400 });
+    if (!UUID_RE.test(id)) {
+      return NextResponse.json({ error: "Brak lub nieprawidłowy parametr id." }, { status: 400 });
     }
 
     const result = await pool.query(`DELETE FROM menu_items WHERE id = $1`, [id]);

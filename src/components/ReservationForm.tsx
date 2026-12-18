@@ -19,8 +19,9 @@ export function ReservationForm() {
   const [reservationTime, setReservationTime] = useState("19:30");
   const [guestsCount, setGuestsCount] = useState(4);
   const [zone, setZone] = useState<SeatingZone>("sala_glowna");
-  const [eventContext, setEventContext] = useState("Wieczór kulturalny (impro / quiz / live)");
+  const [eventContext, setEventContext] = useState("Kawa & ciasto w ciągu dnia");
   const [notes, setNotes] = useState("");
+  const [companyWebsite, setCompanyWebsite] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -46,6 +47,7 @@ export function ReservationForm() {
           zone,
           event_context: eventContext,
           notes,
+          company_website: companyWebsite,
         }),
       });
       const data = await res.json();
@@ -95,6 +97,19 @@ export function ReservationForm() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Honeypot antyspamowy: niewidoczny dla ludzi, boty zwykle go wypełniają. */}
+          <div aria-hidden="true" className="hidden">
+            <label>
+              Strona firmy
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={companyWebsite}
+                onChange={(e) => setCompanyWebsite(e.target.value)}
+              />
+            </label>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
@@ -218,7 +233,7 @@ export function ReservationForm() {
                 onChange={(e) => setEventContext(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A] border border-white/15 text-white"
               >
-                <option>Kawa & ciasto w ciągu dnia</option>
+                <option>Kawa &amp; ciasto w ciągu dnia</option>
                 <option>Poniedziałkowa improwizacja</option>
                 <option>Wtorkowy pub quiz</option>
                 <option>Muzyka na żywo (wg kalendarza)</option>
