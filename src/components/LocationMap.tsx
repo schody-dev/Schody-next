@@ -1,4 +1,5 @@
-import { MapPin, Navigation, Mic2, HelpCircle, Music, Disc3 } from "lucide-react";
+import { MapPin, Navigation, Mic2, HelpCircle, Music, Disc3, Phone, Clock } from "lucide-react";
+import { OPENING_HOURS, VENUE_PHONE_DISPLAY, VENUE_PHONE_HREF } from "@/lib/venue";
 
 export function LocationMap() {
   const address = "Plac Solny 13, Wrocław";
@@ -26,6 +27,33 @@ export function LocationMap() {
                 <div>
                   <div className="font-semibold text-white">Adres</div>
                   <div className="text-[#B8ACA0]">{address}</div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Phone aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
+                <div>
+                  <div className="font-semibold text-white">Telefon</div>
+                  <a
+                    href={VENUE_PHONE_HREF}
+                    className="text-[#B8ACA0] underline underline-offset-2 hover:text-white transition"
+                  >
+                    {VENUE_PHONE_DISPLAY}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Clock aria-hidden="true" className="w-4 h-4 text-[#E88A3E] shrink-0 mt-1" />
+                <div>
+                  <div className="font-semibold text-white">Godziny otwarcia</div>
+                  <ul className="text-[#B8ACA0]">
+                    {OPENING_HOURS.map((row) => (
+                      <li key={row.days}>
+                        {row.days}: {row.hours}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 

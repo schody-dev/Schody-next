@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/db";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { NEW_YEARS_EVE_DATE, NEW_YEARS_EVE_MESSAGE } from "@/lib/venue";
 
 const ALLOWED_ZONES = new Set([
   "sala_glowna",
@@ -73,6 +74,9 @@ export async function POST(req: NextRequest) {
     }
     if (!dateRegex.test(reservationDate) || !timeRegex.test(reservationTime)) {
       return NextResponse.json({ error: "Wybierz poprawną datę i godzinę." }, { status: 400 });
+    }
+    if (reservationDate === NEW_YEARS_EVE_DATE) {
+      return NextResponse.json({ error: NEW_YEARS_EVE_MESSAGE }, { status: 400 });
     }
     const [hour, minute] = reservationTime.split(":").map(Number);
     const parsed = new Date(`${reservationDate}T${reservationTime}:00Z`);

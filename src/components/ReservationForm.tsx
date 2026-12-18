@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import { Calendar, Clock, Users, CheckCircle2, AlertCircle, Armchair, Loader2 } from "lucide-react";
 import type { SeatingZone } from "@/types/club";
+import { NEW_YEARS_EVE_DATE, NEW_YEARS_EVE_MESSAGE, VENUE_PHONE_HREF } from "@/lib/venue";
 
 const ZONES: { id: SeatingZone; label: string; hint: string }[] = [
   { id: "sala_glowna", label: "Sala główna", hint: "Drewniane stoliki blisko baru" },
@@ -28,8 +29,16 @@ export function ReservationForm() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const errorRef = useRef<HTMLDivElement>(null);
 
+  const isNewYearsEve = reservationDate === NEW_YEARS_EVE_DATE;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isNewYearsEve) {
+      setSuccessMsg(null);
+      setErrorMsg(NEW_YEARS_EVE_MESSAGE);
+      requestAnimationFrame(() => errorRef.current?.focus());
+      return;
+    }
     setSubmitting(true);
     setSuccessMsg(null);
     setErrorMsg(null);
@@ -217,6 +226,19 @@ export function ReservationForm() {
             </div>
           </div>
 
+          {isNewYearsEve && (
+            <div role="status" aria-live="polite" className="p-4 rounded-2xl bg-[#231B16] border border-[#E88A3E]/60 text-[#E5DDD3] flex items-start gap-3 text-sm">
+              <AlertCircle aria-hidden="true" className="w-5 h-5 shrink-0 mt-0.5 text-[#E88A3E]" />
+              <span>
+                {NEW_YEARS_EVE_MESSAGE}{" "}
+                <a href={VENUE_PHONE_HREF} className="font-semibold text-white underline underline-offset-2">
+                  Zadzwoń
+                </a>
+                , a na inny dzień wybierz inną datę.
+              </span>
+            </div>
+          )}
+
           <div>
             <span id="zone-label" className="block text-xs uppercase tracking-wider text-[#B8ACA0] mb-2">
               Strefa lokalu
@@ -282,7 +304,7 @@ export function ReservationForm() {
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || isNewYearsEve}
             className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#E88A3E] text-[#0D0B0A] font-bold text-sm hover:bg-[#f2964b] disabled:opacity-60 transition cursor-pointer"
           >
             {submitting ? (<><Loader2 aria-hidden="true" className="mr-2 inline h-4 w-4 animate-spin" />Zapisywanie…</>) : "Potwierdź rezerwację"}
