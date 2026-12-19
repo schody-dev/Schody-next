@@ -265,7 +265,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                 window.history.replaceState(null, "", url);
               }}
               aria-pressed={active}
-              className={`frame frame--sm frame-hover cursor-pointer px-5 pb-3 pt-7 uppercase tracking-wider ${
+              className={`frame frame-hover btn-squircle min-h-11 cursor-pointer px-5 py-3 uppercase tracking-wider ${
                 active ? "frame--walnut outline outline-1 outline-offset-3 outline-[#C9A227]/80" : "frame--velvet"
               }`}
             >
@@ -360,7 +360,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                           <button
                             type="button"
                             onClick={() => saveEdit(item.id)}
-                            className="p-2 bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer"
+                            className="btn-squircle inline-flex min-h-11 min-w-11 items-center justify-center bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer"
                             title="Zapisz"
                             aria-label={`Zapisz zmiany: ${item.name}`}
                           >
@@ -369,7 +369,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                           <button
                             type="button"
                             onClick={() => setEditingId(null)}
-                            className="p-2 bg-[#1C2B20]/10 text-[#1C2B20] hover:bg-[#1C2B20]/20 cursor-pointer"
+                            className="btn-squircle inline-flex min-h-11 min-w-11 items-center justify-center bg-[#1C2B20]/10 text-[#1C2B20] hover:bg-[#1C2B20]/20 cursor-pointer"
                             title="Anuluj"
                             aria-label="Anuluj edycję"
                           >
@@ -381,7 +381,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                           <button
                             type="button"
                             onClick={() => startEdit(item)}
-                            className="p-2 bg-[#1C2B20]/10 text-[#1C2B20] hover:bg-[#1C2B20]/20 cursor-pointer"
+                            className="btn-squircle inline-flex min-h-11 min-w-11 items-center justify-center bg-[#1C2B20]/10 text-[#1C2B20] hover:bg-[#1C2B20]/20 cursor-pointer"
                             title="Edytuj"
                             aria-label={`Edytuj: ${item.name}`}
                           >
@@ -390,7 +390,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                           <button
                             type="button"
                             onClick={() => toggleAvailability(item)}
-                            className="px-2.5 py-1.5 text-xs font-medium bg-[#1C2B20]/10 text-[#1C2B20] hover:bg-[#1C2B20]/20 cursor-pointer"
+                            className="btn-squircle inline-flex min-h-11 items-center px-3.5 text-xs font-medium bg-[#1C2B20]/10 text-[#1C2B20] hover:bg-[#1C2B20]/20 cursor-pointer"
                           >
                             {item.is_available ? "Ukryj" : "Przywróć"}
                           </button>
@@ -404,7 +404,7 @@ export function EditableMenu({ initialItems }: EditableMenuProps) {
                                 setConfirmDeleteId(item.id);
                               }
                             }}
-                            className="p-2 bg-[#C83E2B]/12 text-[#C83E2B] hover:bg-[#C83E2B]/22 cursor-pointer"
+                            className="btn-squircle inline-flex min-h-11 min-w-11 items-center justify-center bg-[#C83E2B]/12 text-[#C83E2B] hover:bg-[#C83E2B]/22 cursor-pointer"
                             title="Usuń"
                             aria-label={`Usuń: ${item.name}`}
                           >

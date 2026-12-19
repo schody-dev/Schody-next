@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="grain vignette flex min-h-screen flex-col font-[family-name:var(--font-jost)] text-[#F3E9D2] antialiased">
         <a
           href="#tresc"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:bg-[#C9A227] focus:px-4 focus:py-2 focus:font-bold focus:text-[#171008]"
+          className="btn-squircle sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:bg-[#C9A227] focus:px-4 focus:py-2 focus:font-bold focus:text-[#171008]"
         >
           Przejdź do treści
         </a>

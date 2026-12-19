@@ -196,7 +196,7 @@ export function ReservationForm({
                     type="button"
                     onClick={() => setZone(z.id)}
                     aria-pressed={selected}
-                    className={`frame frame--sm frame-hover p-4 pt-9 text-center cursor-pointer ${
+                    className={`frame frame-hover btn-squircle min-h-11 p-4 text-center cursor-pointer ${
                       selected
                         ? "frame--walnut outline outline-1 outline-offset-3 outline-[#C9A227]/80"
                         : "bg-[#171008]"
