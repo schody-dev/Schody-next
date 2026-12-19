@@ -24,7 +24,7 @@ export function Navbar() {
           className="flex items-center gap-2 font-[family-name:var(--font-fraunces)] text-3xl font-black tracking-tight text-[#F3E9D2]"
         >
           <span>Schody</span>
-          <span className="hidden border border-[#C9A227]/50 px-2 py-0.5 font-[family-name:var(--font-jost)] text-[11px] uppercase tracking-widest text-[#DDB84E] sm:inline-block">
+          <span className="btn-squircle hidden border border-[#C9A227]/50 px-2.5 py-0.5 font-[family-name:var(--font-jost)] text-[11px] uppercase tracking-widest text-[#DDB84E] sm:inline-block">
             Plac Solny 13
           </span>
         </Link>
@@ -35,7 +35,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               aria-current={isCurrent(link.href) ? "page" : undefined}
-              className={`uppercase tracking-wider transition-colors hover:text-white ${
+              className={`btn-squircle px-3.5 py-2 uppercase tracking-wider transition-colors hover:bg-[#C9A227]/10 hover:text-white ${
                 isCurrent(link.href)
                   ? "font-bold text-[#DDB84E] underline decoration-[#C9A227] decoration-2 underline-offset-8"
                   : "text-[#E4D6B8]"
@@ -59,7 +59,7 @@ export function Navbar() {
             key={link.href}
             href={link.href}
             aria-current={isCurrent(link.href) ? "page" : undefined}
-            className={`uppercase tracking-wider ${
+            className={`btn-squircle px-3 py-1.5 uppercase tracking-wider ${
               isCurrent(link.href)
                 ? "font-bold text-[#DDB84E] underline decoration-[#C9A227] decoration-2 underline-offset-4"
                 : "text-[#E4D6B8]"

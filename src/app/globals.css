@@ -5,7 +5,7 @@
   łukowa rama mosiężna — eliptyczny łuk u góry, łagodne narożniki u dołu,
   podwójna listwa (border + inset shadow). Warianty różnią się tylko tonem
   (velvet / walnut / paper / bordeaux) i skalą łuku (--frame-arch).
-  Przyciski i pola formularza są świadomie prostokątne — język starego druku.
+  Przyciski mają kształt squircle; pola formularza są prostokątne — język druku.
 */
 
 @layer base {
@@ -107,7 +107,7 @@
     }
   }
 
-  /* Przyciski i pola: prostokątny język druku (świadomy wyjątek od ram). */
+  /* Przyciski: squircle (superelipsa). Pola: prostokątny język druku. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -119,6 +119,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    border-radius: 1.5rem;
     transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
   }
   .btn-primary { background: var(--brass); color: var(--ink); border-color: var(--brass); }
@@ -126,11 +127,14 @@
   .btn-ghost { color: var(--paper); background: transparent; }
   .btn-ghost:hover { background: rgb(201 162 39 / 0.12); }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-  /* Wyjątek kształtu: przyciski rezerwacji są squircle (superelipsa).
-     Fallback: duży border-radius; gdzie wspierane, prawdziwy corner-shape. */
+  /* Squircle dla WSZYSTKICH przycisków: .btn ma go wbudowany, .btn-squircle
+     dokłada kształt przyciskom spoza .btn (zakładki, strefy, ikony admina,
+     chipy nawigacji). Fallback: duży border-radius; gdzie wspierane,
+     prawdziwy corner-shape. Po .frame w kaskadzie, więc nadpisuje łuk ramy
+     na przyciskach wyboru, zachowując ton i listwę. */
   .btn-squircle { border-radius: 1.5rem; }
   @supports (corner-shape: squircle) {
-    .btn-squircle { border-radius: 2.25rem; corner-shape: squircle; }
+    .btn, .btn-squircle { border-radius: 2.25rem; corner-shape: squircle; }
   }
 
   .field {
